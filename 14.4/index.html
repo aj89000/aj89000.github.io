@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#07101e">
   <title>AJ 14.4 Ultimate Edition</title>
-  <link rel="stylesheet" href="../14.2/aj-style.css">
+  <link rel="stylesheet" href="legacy/aj-style.css">
 </head>
 <body>
   <div class="scene" aria-hidden="true">
@@ -47,7 +47,7 @@
         <div class="scanner-ring" aria-hidden="true"><span></span><i></i></div>
         <div class="auto-copy">
           <strong id="auto-title">بدء التهيئة التلقائية</strong>
-          <p id="auto-description">يتم تجهيز واجهة AJ وفحص إصدار جهاز PS4...</p><p id="route-detail">14.04 يستخدم محرك AJ-14.4 المستقل · الإصدارات السابقة المدعومة تستخدم محرك AJ-14.2</p>
+          <p id="auto-description">يتم تجهيز واجهة AJ وفحص إصدار جهاز PS4...</p><p id="route-detail">14.04 يستخدم محرك AJ-14.4 المستقل · الإصدارات السابقة المدعومة تستخدم محرك التوافق المحلي AJ-14.4</p>
         </div>
         <span class="auto-state" id="auto-state">STARTING</span>
       </div>
@@ -68,8 +68,8 @@
     </footer>
   </main>
 
-  <script src="../14.2/aj-lightning.js"></script>
-<script src="../14.2/aj-frame-sweep.js"></script>
+  <script src="legacy/aj-lightning.js"></script>
+<script src="legacy/aj-frame-sweep.js"></script>
 
 <script>
 (function () {
@@ -103,7 +103,7 @@
   if (!firmware) {
     device.textContent = 'DEVICE: PREVIEW MODE';
     show('واجهة AJ-14.4 جاهزة', 'يتم تحديد إصدار النظام تلقائياً عند فتح الصفحة من متصفح PS4.', 'DESKTOP PREVIEW', 18);
-    detail.textContent = '14.04 → AJ-14.4 · الإصدارات السابقة المدعومة → AJ-14.2';
+    detail.textContent = '14.04 → AJ-14.4 · الإصدارات السابقة المدعومة → محرك التوافق المحلي داخل AJ-14.4';
     return;
   }
 
@@ -117,9 +117,9 @@
   }
 
   if (previous.indexOf(firmware) !== -1) {
-    show('تم التعرف على Firmware ' + firmware, 'الانتقال إلى محرك AJ-14.2 الأصلي مع الحفاظ على ملفات النسخة السابقة...', 'PREVIOUS ENGINE', 82);
-    detail.textContent = 'سيتم استخدام محرك AJ-14.2 لهذا الإصدار المدعوم.';
-    window.setTimeout(function () { window.location.replace('../14.2/'); }, 1200);
+    show('تم التعرف على Firmware ' + firmware, 'الانتقال إلى محرك محرك التوافق المحلي داخل AJ-14.4 مع الحفاظ على ملفات النسخة السابقة...', 'LOCAL COMPATIBILITY ENGINE', 82);
+    detail.textContent = 'سيتم استخدام محرك التوافق المحلي AJ-14.4 لهذا الإصدار المدعوم.';
+    window.setTimeout(function () { window.location.replace('legacy/'); }, 1200);
     return;
   }
 
