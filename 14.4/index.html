@@ -90,7 +90,7 @@
 
   function getFirmware() {
     var ua = navigator.userAgent || '';
-    var match = /PlayStation\\s*4[\\/\\s]+(\\d+)\\.(\\d+)/i.exec(ua);
+    var match = /PlayStation\s*4[\/\s]+(\d+)\.(\d+)/i.exec(ua);
     if (!match) return null;
     var minor = parseInt(match[2], 16).toString(16);
     if (minor.length < 2) minor = '0' + minor;
