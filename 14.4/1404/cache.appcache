@@ -1,0 +1,22 @@
+CACHE MANIFEST
+# AJ-14.4 / 14.04 engine
+# X-F1REBALL-X/ps4-jb source, AGPL-3.0
+
+CACHE:
+./
+index.html
+js/chain_afunix.js
+js/core.js
+js/int64.js
+js/jb.js
+js/mem.js
+js/ps4_offsets.js
+js/rpc_worker.js
+js/stages/01_fire_bh.js
+js/stages/02_hen_def.js
+rpc_worker.js
+payload.bin
+src/ps4/payload.bin
+
+NETWORK:
+*
