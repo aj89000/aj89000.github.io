@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426"><title>AJ-14.4 | ULTIMATE EDITION</title>
+<link rel="stylesheet" href="../14.2/aj-style.css">
+<style>#auto-state{font-weight:800;color:#55d9ff;letter-spacing:.12em}#auto-description{color:#b7cfe0}#auto-progress{width:0}.router-note{margin-top:12px;color:#87a3b8;font-size:11px}</style>
+</head>
+<body>
+<div class="scene" aria-hidden="true"><div class="ambient ambient-one"></div><div class="ambient ambient-two"></div><div class="horizon"></div><div class="floor-reflection"></div><div class="grid-glow"></div></div>
+<main class="dashboard">
+<header class="topbar"><div class="edition-mark"><span class="mark-dot"></span> ULTIMATE EDITION</div><div class="build-label">AJ <span>14.4</span></div></header>
+<section class="hero" aria-labelledby="page-title">
+<div class="logo-stage"><div class="logo-orbit orbit-one"></div><div class="logo-orbit orbit-two"></div><div class="aj-emblem">AJ</div><div class="logo-underlight"></div></div>
+<p class="eyebrow">PLAYSTATION WEB HOST</p><h1 id="page-title">AJ 14.4 <span>ULTIMATE</span></h1><div class="title-rule"><i></i></div>
+<h2>مكتب أحمد جاسم</h2><p class="service-line">PS4 <b>•</b> GoldHEN <b>•</b> AJ SYSTEM</p>
+<p class="intro">يتم اكتشاف إصدار النظام وتحويله إلى محركه المناسب دون تغيير النسخة الأصلية.</p>
+</section>
+<section class="auto-panel" aria-label="حالة محرك AJ-14.4" aria-live="polite">
+<div class="auto-panel-head"><span class="auto-label"><i class="pulse-dot"></i> AUTOMATIC ROUTING</span><span class="auto-mode">AJ ENGINE SELECTOR</span></div>
+<div class="auto-main"><div class="scanner-ring" aria-hidden="true"><span></span><i></i></div><div class="auto-copy">
+<strong id="auto-title">فحص إصدار جهاز PS4</strong><p id="auto-description">يتم تحديد محرك التشغيل المناسب...</p><p id="auto-state">DETECTING</p></div><span class="auto-state" id="auto-state-pill">AJ-14.4</span></div>
+<div class="progress-track" role="presentation"><span id="auto-progress"></span></div>
+<p class="router-note" id="router-note">14.04 يستخدم محركاً مستقلاً · الإصدارات السابقة تستمر على 14.2</p>
+</section>
+<footer class="footer"><div class="footer-brand"><span class="footer-line"></span> AJ GAMING SERVICES</div><div class="phone-numbers" dir="ltr"><span>07711013600</span><i></i><span>07735884550</span></div><div class="footer-location">المقدادية / حي العصري <b>—</b> العراق</div></footer>
+</main>
+<script src="../14.2/aj-app.js"></script><script src="../14.2/aj-lightning.js"></script><script src="../14.2/aj-frame-sweep.js"></script>
+<script>
+(function(){
+var title=document.getElementById('auto-title'),description=document.getElementById('auto-description'),state=document.getElementById('auto-state'),progress=document.getElementById('auto-progress'),note=document.getElementById('router-note');
+function show(a,b,c,d){title.textContent=a;description.textContent=b;state.textContent=c;progress.style.width=d+'%';}
+function getFirmware(){var ua=navigator.userAgent||'',m=/PlayStation\s*4[\/\s]+(\d+)\.(\d+)/i.exec(ua);if(!m)return null;var minor=parseInt(m[2],16).toString(16);if(minor.length<2)minor='0'+minor;return m[1]+'.'+minor;}
+var fw=getFirmware(),previous=['11.00','11.50','12.00','12.02','12.50','12.52','13.00','13.02','13.04','13.50','13.52','14.00','14.02'];
+if(!fw){show('افتح الصفحة من متصفح PS4','لم يتم التعرف على إصدار جهاز PlayStation 4.','PS4 ONLY',0);note.textContent='هذا الرابط مخصص لمتصفح جهاز PS4.';return;}
+if(fw==='14.04'){show('تم التعرف على Firmware 14.04','تشغيل محرك AJ-14.4 المستقل لـ GoldHEN v2.4b19...','14.04 · AF_UNIX',70);setTimeout(function(){location.replace('1404/');},450);return;}
+if(previous.indexOf(fw)!==-1){show('تم التعرف على Firmware '+fw,'الانتقال إلى محرك AJ السابق مع الحفاظ على ملفات 14.2 الأصلية...','LEGACY ENGINE',70);setTimeout(function(){location.replace('../14.2/');},450);return;}
+show('إصدار غير مدعوم','لم تتم إضافة هذا الإصدار إلى محرك AJ-14.4. لن يتم تشغيل سلسلة غير مطابقة.','UNSUPPORTED',0);note.textContent='الإصدارات المدعومة: 11.00–14.02 عبر المحرك السابق، و14.04 عبر المحرك الجديد.';
+})();
+</script>
+</body></html>
