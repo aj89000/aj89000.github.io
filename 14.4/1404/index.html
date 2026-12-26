@@ -51,13 +51,13 @@ button:focus,.mini:focus,a:focus{outline:3px solid #ffad96;outline-offset:3px}
 .info-value{padding:17px 22px;border-right:1px solid rgba(25,29,25,.12)}
 .info-value span{display:block;font-size:10px;color:#777b71;margin-bottom:5px}
 .info-value b{font-size:16px;color:#191d19;font-weight:900}
-#settingsPanel{display:grid;grid-template-columns:180px 190px minmax(150px,.7fr) minmax(240px,1.3fr);align-items:center;gap:0;margin-top:24px;border-top:2px solid #191d19;border-bottom:1px solid rgba(25,29,25,.18);padding:0}
+#settingsPanel{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-top:24px;border-top:2px solid #191d19;border-bottom:1px solid rgba(25,29,25,.18);padding:13px 0}
 #settingsPanel>.label{font-size:11px;font-weight:900;color:#20241f;letter-spacing:.08em}
 #payloadTile{padding:13px 15px;background:#dedbd1;border-right:1px solid rgba(25,29,25,.12)}
 #payloadTile .t{display:block;font-weight:900;font-size:13px;color:#20241f}
 #payloadTile .d{display:block;margin-top:4px;color:#ff6845;font-size:11px;font-weight:900;direction:ltr;text-align:right}
-#payloadHint{padding:0 16px;color:#6d7168;font-size:11px;line-height:1.8}
-.recent-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#payloadHint{padding:0 16px;color:#6d7168;font-size:11px;line-height:1.8;flex:1;min-width:150px}
+.recent-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-right:auto}
 .recent-head .label.slim{font-size:10px;color:#777b71;font-weight:900}
 .settings .mini{display:inline-block;padding:7px 10px;border:1px solid rgba(25,29,25,.23);color:#33382f;font-size:10px;font-weight:800;cursor:pointer}
 .history{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0}
@@ -108,14 +108,14 @@ body.running .run-orbit{animation:orbitPulse 2.8s ease-in-out infinite}
 .rstep.active:before{background:#ff6845;border-color:#ff6845;box-shadow:0 0 12px rgba(255,104,69,.48)}
 .rstep.done{color:#b9db9b}
 .rstep.done:before{background:#b2db88;border-color:#b2db88}
-#loaderInfo{display:grid;grid-template-columns:180px repeat(3,minmax(0,1fr));margin-top:1px;background:#dcdad1;border-bottom:1px solid rgba(25,29,25,.18);padding:0}
+#loaderInfo{display:grid;grid-template-columns:160px 170px repeat(3,minmax(0,1fr));margin-top:1px;background:#dcdad1;border-bottom:1px solid rgba(25,29,25,.18);padding:0}
 #loaderInfo>.label{display:flex;align-items:center;padding:18px 22px;font-size:10px;color:#777b71;font-weight:900;letter-spacing:.12em}
 #payloadList{display:flex;align-items:center;padding:12px 20px;border-right:1px solid rgba(25,29,25,.12)}
 #plGoldhen{background:transparent;border:0;padding:0;margin:0}
 #plGoldhen .k{font-size:10px;color:#72766d}
 #plGoldhen b{color:#272c26;font-size:14px}
 #plGoldhen.ok b{color:#367a4b}
-#loaderInfo .label:nth-of-type(2){display:none}
+
 #loaderInfo .postjb-meta{display:contents}
 #loaderInfo .postjb-meta .hi-chip{margin:0;padding:18px 20px;border:0;border-right:1px solid rgba(25,29,25,.12);border-radius:0;background:transparent;white-space:nowrap}
 #loaderInfo .postjb-meta .hi-chip .k{display:block;margin:0 0 5px;color:#777b71;font-size:10px}
@@ -131,7 +131,7 @@ body.running #settingsPanel,body.done #settingsPanel,body.fail #settingsPanel{di
  .graphic-core span{font-size:8px}
  #homeInfo{grid-template-columns:1fr 1fr}
  #homeInfo>.label{grid-column:1/-1;padding:13px 18px}
- #settingsPanel{grid-template-columns:1fr 1fr;row-gap:10px;padding:12px 0}
+ #settingsPanel{display:flex;gap:10px;padding:12px 0}
  .run-console{grid-template-columns:1fr}
  .run-side{display:none}
  #loaderInfo{grid-template-columns:1fr 1fr}
@@ -153,7 +153,7 @@ body.running #settingsPanel,body.done #settingsPanel,body.fail #settingsPanel{di
  #run{width:100%}
  #homeInfo{grid-template-columns:1fr 1fr}
  .info-value{padding:13px 12px}
- #settingsPanel{grid-template-columns:1fr 1fr}
+ #settingsPanel{display:flex;gap:8px}
  #loaderInfo{grid-template-columns:1fr 1fr}
  .execution-header{align-items:flex-start;flex-direction:column}
  .run-main{padding:25px 20px}
@@ -243,7 +243,6 @@ window.jailbreakSuccess = function () {
   <section id="loaderInfo" aria-label="بيانات عملية التشغيل">
    <p class="label">نتيجة الحمولة</p>
    <div id="payloadList"><div id="plGoldhen" class="hi-chip off"><span class="k">GoldHEN</span><b id="plGoldhenTag">WAIT</b></div></div>
-   <p class="label">بيانات الجهاز</p>
    <div class="hi-row postjb-meta">
     <div class="hi-chip"><span class="k">الطراز</span><b id="ldModel">-</b></div>
     <div class="hi-chip"><span class="k">النظام</span><b id="ldFw">-</b></div>
