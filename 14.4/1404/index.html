@@ -1,0 +1,1977 @@
+<!doctype html>
+<html lang="ar" dir="rtl" manifest="cache.appcache">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AJ-14.4 | تشغيل GoldHEN</title>
+<style>
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;height:100%}
+body{font:16px/1.5 "Segoe UI",Tahoma,Arial,sans-serif;color:#e9edf7;background:#080b14;min-height:100%;overflow-x:hidden;direction:rtl}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background:linear-gradient(rgba(139,157,203,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(139,157,203,.12) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 88%)}
+body:after{content:"";position:fixed;right:-20rem;top:-22rem;width:54rem;height:54rem;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(77,107,230,.16),transparent 68%)}
+:root{--ink:#080b14;--panel:#111727;--panel2:#151e31;--line:rgba(172,190,235,.16);--muted:#8995b2;--white:#eef2ff;--violet:#8d9dff;--cyan:#70e0e8;--good:#9be6bf;--bad:#ff9caa}
+.app-shell{position:relative;z-index:1;max-width:1500px;min-height:100vh;margin:auto;padding:0 42px;display:flex;flex-direction:column}
+.topline{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:13px}
+.brand-symbol{width:42px;height:42px;border:1px solid rgba(141,157,255,.65);display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;font-weight:900;letter-spacing:-2px;background:linear-gradient(145deg,rgba(141,157,255,.2),rgba(112,224,232,.04));box-shadow:inset 0 0 20px rgba(141,157,255,.08)}
+.brand-name strong{display:block;font-size:14px;letter-spacing:.19em;direction:ltr;text-align:right}
+.brand-name span{display:block;margin-top:3px;color:var(--muted);font-size:9px;letter-spacing:.22em;direction:ltr}
+.header-right{display:flex;align-items:center;gap:18px;color:var(--muted);font-size:10px;letter-spacing:.12em}
+.ver-pill{position:static;padding:7px 11px;border:1px solid rgba(141,157,255,.42);background:rgba(141,157,255,.09);color:#dce2ff;font-size:11px;font-weight:900;letter-spacing:.08em;direction:ltr}
+#splash{flex:1;display:block}
+#splash[hidden],#loader[hidden]{display:none!important}
+.main{padding:34px 0 18px}
+#homeCard{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr);min-height:420px;border:1px solid var(--line);background:linear-gradient(120deg,rgba(18,25,42,.98),rgba(10,15,28,.98));overflow:hidden;position:relative}
+.hero-copy{padding:45px 54px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;position:relative}
+.hero-copy:after{content:"";position:absolute;width:2px;height:75px;right:0;top:48px;background:linear-gradient(var(--violet),transparent)}
+.hero-kicker{color:var(--cyan);font-size:10px;font-weight:900;letter-spacing:.2em;margin-bottom:22px}
+.home-title{font-size:clamp(56px,7vw,96px);font-weight:900;line-height:.94;letter-spacing:-.08em;color:#f2f4ff;direction:ltr;text-align:right}
+.home-title .wk{color:var(--violet);-webkit-text-fill-color:var(--violet)}
+.hero-subtitle{margin-top:18px;font-size:25px;font-weight:800;color:#dbe2ff}
+.hero-description{max-width:490px;margin-top:12px;color:#98a5c4;font-size:13px;line-height:2}
+.command-line{display:flex;align-items:center;gap:18px;width:100%;max-width:510px;margin-top:30px}
+#run{min-width:205px;border:1px solid rgba(168,181,255,.8);background:linear-gradient(120deg,#aab5ff,#7185f4);color:#10152c;font:inherit;font-size:15px;font-weight:900;padding:16px 22px;cursor:pointer;box-shadow:0 8px 25px rgba(109,130,255,.18);transition:filter .2s,transform .2s}
+#run:active{transform:translateY(1px)}
+#run:disabled{opacity:.58;cursor:default}
+#run.retry{background:linear-gradient(120deg,#e2cf9c,#c4a766);border-color:#e2cf9c;color:#292113}
+#sub{color:#9aa7c5;font-size:11px;line-height:1.8}
+button:focus,.mini:focus,a:focus{outline:3px solid #d7ddff;outline-offset:3px}
+.console-art{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,rgba(74,94,164,.2),transparent 58%),linear-gradient(155deg,#141e35,#0b1120 72%);border-right:1px solid var(--line)}
+.console-art:before{content:"";position:absolute;width:390px;height:390px;border:1px solid rgba(141,157,255,.16);border-radius:50%;box-shadow:0 0 0 26px rgba(141,157,255,.025),0 0 0 54px rgba(141,157,255,.018)}
+.console-art:after{content:"";position:absolute;width:440px;height:150px;border:1px solid rgba(112,224,232,.12);border-radius:50%;transform:rotate(-28deg)}
+.console-svg{position:relative;z-index:2;width:min(82%,430px);height:auto;filter:drop-shadow(0 24px 35px rgba(0,0,0,.45))}
+.art-label{position:absolute;bottom:24px;left:25px;right:25px;display:flex;justify-content:space-between;color:#7585a8;font-size:9px;letter-spacing:.17em;direction:ltr}
+.art-label b{color:var(--cyan)}
+#homeInfo{display:grid;grid-template-columns:180px repeat(3,minmax(0,1fr));margin-top:1px;background:#111827;border:1px solid var(--line);border-top:0}
+#homeInfo>.label{display:flex;align-items:center;padding:16px 20px;color:#7e8cab;font-size:9px;font-weight:900;letter-spacing:.16em}
+.info-value{padding:14px 19px;border-right:1px solid var(--line)}
+.info-value span{display:block;font-size:9px;color:#8492b5;margin-bottom:4px}
+.info-value b{font-size:14px;color:#e8edff;font-weight:900}
+#settingsPanel{display:grid;grid-template-columns:150px 155px minmax(140px,.75fr) minmax(250px,1.25fr);align-items:center;gap:0;margin-top:23px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0}
+#settingsPanel>.label{font-size:10px;font-weight:900;color:#d1d9f4;letter-spacing:.08em}
+#payloadTile{padding:9px 13px;background:rgba(141,157,255,.07);border-right:1px solid var(--line)}
+#payloadTile .t{display:block;font-size:12px;font-weight:900;color:#edf1ff}
+#payloadTile .d{display:block;margin-top:3px;font-size:10px;color:var(--cyan);font-weight:900;direction:ltr;text-align:right}
+#payloadHint{padding:0 14px;color:#8290b0;font-size:10px;line-height:1.7}
+.recent-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.recent-head .label.slim{font-size:9px;color:#8492b5;font-weight:900}
+.settings .mini{display:inline-block;padding:6px 9px;border:1px solid rgba(141,157,255,.3);color:#bac5ed;font-size:9px;font-weight:800;cursor:pointer}
+.history{display:flex;flex-wrap:wrap;gap:5px;padding:7px 0}
+.hrow{display:flex;align-items:center;gap:8px;padding:5px 7px;background:rgba(141,157,255,.07);font-size:9px;color:#c5cde5}
+.hrow .ok{color:var(--good)}.hrow .fail{color:var(--bad)}.hrow .hang{color:#e7ca8b}
+.hrow .hmeta{display:flex;flex-direction:column;gap:2px}.hrow .hdate{font-size:8px;color:#8290b0}.hrow .hdur{font-weight:900;direction:ltr}
+#historyEmpty{padding:7px 0;color:#7887a8;font-size:9px}
+#historyEmpty[hidden]{display:none!important}
+#footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto;padding:17px 0 18px;color:#7785a4;font-size:10px;line-height:1.8}
+#footer b{color:#d7def7;font-weight:900}
+#footer small{font-size:8px;color:#687695}
+#footer .contact{direction:ltr;color:#aeb9dc;font-weight:900}
+#wrap,#out,#state,#ramBox,#spin{display:none!important}
+
+/* Dedicated execution layout */
+#loader{display:none;min-height:calc(100vh - 145px);padding:32px 0 20px}
+body.running #splash,body.done #splash,body.fail #splash{display:none!important}
+body.running #loader,body.done #loader,body.fail #loader{display:flex;flex-direction:column;justify-content:center}
+.execution-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding-bottom:19px;border-bottom:1px solid var(--line)}
+.execution-tag{font-size:9px;color:var(--cyan);letter-spacing:.22em;font-weight:900;direction:ltr}
+#titleMsg{display:block;margin-top:7px;color:#eef1ff;font-size:clamp(29px,4vw,50px);font-weight:900;line-height:1.1;direction:ltr;text-align:right}
+.execution-build{color:#7584a8;font-size:10px;letter-spacing:.1em;direction:ltr}
+.execution-workspace{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(310px,.85fr);margin-top:20px;border:1px solid var(--line);background:linear-gradient(125deg,#131c30,#0e1424)}
+.execution-main{padding:30px 34px;display:flex;flex-direction:column;justify-content:center;min-height:270px}
+.execution-main-label{font-size:9px;font-weight:900;letter-spacing:.18em;color:#7f90b6;margin-bottom:17px}
+#status{display:none;color:#eef2ff;font-size:clamp(23px,3vw,36px);font-weight:900;line-height:1.4}
+body.running #status{display:block}
+#msg{display:none;font-size:28px;font-weight:900;direction:ltr;color:var(--cyan)}
+#msg.ok{color:var(--good)}#msg.bad{color:var(--bad)}
+#successMsg,#failMsg{display:none;margin-top:12px;font-size:14px;font-weight:800;line-height:1.8}
+#successMsg{color:var(--good)}#failMsg{color:var(--bad)}
+body.done #status,body.fail #status{display:none!important}
+body.done #msg,body.done #successMsg,body.fail #msg,body.fail #failMsg{display:block}
+#elapsedMsg{display:none;margin-top:17px;color:var(--cyan);font-size:24px;font-weight:900;direction:ltr;text-align:right}
+body.done #elapsedMsg,body.fail #elapsedMsg{display:block}
+#runSteps{display:flex;gap:0;margin-top:24px;border-top:1px solid var(--line);padding-top:17px}
+.rstep{flex:1;text-align:center;color:#69799d;font-size:10px;font-weight:800;padding:0 4px}
+.rstep:before{content:"";display:block;width:7px;height:7px;margin:0 auto 8px;border:1px solid #7180a2;border-radius:50%;background:#111827}
+.rstep.active{color:#cdd5ff}.rstep.active:before{background:var(--violet);border-color:var(--violet);box-shadow:0 0 12px rgba(141,157,255,.55)}
+.rstep.done{color:var(--good)}.rstep.done:before{background:var(--good);border-color:var(--good)}
+.execution-visual{display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border-right:1px solid var(--line);background:radial-gradient(circle,rgba(86,107,195,.18),transparent 65%),#0d1424}
+.execution-visual:before,.execution-visual:after{content:"";position:absolute;width:235px;height:235px;border:1px solid rgba(141,157,255,.2);border-radius:50%}
+.execution-visual:after{width:310px;height:310px;border-color:rgba(112,224,232,.12)}
+.execution-dial{position:relative;z-index:1;width:148px;height:148px;border:1px solid rgba(141,157,255,.6);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;box-shadow:0 0 0 13px rgba(141,157,255,.04),0 0 0 28px rgba(141,157,255,.025)}
+.execution-dial strong{font-size:36px;color:#e8edff;letter-spacing:-.08em}
+.execution-dial span{margin-top:4px;font-size:8px;color:var(--cyan);letter-spacing:.18em;direction:ltr}
+body.running .execution-dial{animation:dialPulse 2.5s ease-in-out infinite}
+@keyframes dialPulse{50%{box-shadow:0 0 0 19px rgba(141,157,255,.025),0 0 0 41px rgba(141,157,255,.018);transform:scale(1.025)}}
+#loaderInfo{display:grid;grid-template-columns:150px 165px repeat(3,minmax(0,1fr));align-items:center;margin-top:1px;background:#111827;border:1px solid var(--line);border-top:0}
+#loaderInfo>.label{padding:15px 18px;color:#7e8cab;font-size:9px;font-weight:900;letter-spacing:.12em}
+#payloadList{padding:10px 15px;border-right:1px solid var(--line)}
+#plGoldhen{margin:0;padding:0;border:0;background:transparent}
+#plGoldhen .k{font-size:9px;color:#8290b0}
+#plGoldhen b{font-size:12px;color:#e8edff}
+#loaderInfo .label:nth-of-type(2){display:none}
+#loaderInfo .postjb-meta{display:contents}
+#loaderInfo .postjb-meta .hi-chip{margin:0;padding:13px 15px;border:0;border-right:1px solid var(--line);border-radius:0;background:transparent;white-space:nowrap}
+#loaderInfo .postjb-meta .hi-chip .k{display:block;margin:0 0 4px;color:#7e8cab;font-size:8px}
+#loaderInfo .postjb-meta .hi-chip b{color:#e8edff;font-size:12px}
+body.running #settingsPanel,body.done #settingsPanel,body.fail #settingsPanel{display:none}
+@media(max-width:900px){
+ .app-shell{padding:0 20px}
+ #homeCard{grid-template-columns:1fr}
+ .console-art{min-height:285px;grid-row:1}
+ .console-svg{width:min(66%,390px)}
+ .hero-copy{padding:36px 30px}
+ #homeInfo{grid-template-columns:1fr 1fr}
+ #homeInfo>.label{grid-column:1/-1;padding:12px 16px}
+ #settingsPanel{grid-template-columns:1fr 1fr;row-gap:9px}
+ .execution-workspace{grid-template-columns:1fr}
+ .execution-visual{display:none}
+ #loaderInfo{grid-template-columns:1fr 1fr}
+ #loaderInfo>.label{grid-column:1/-1;padding:11px 14px}
+ #payloadList{border-right:0}
+ #footer{justify-content:center;text-align:center}
+}
+@media(max-width:520px){
+ .app-shell{padding:0 12px}
+ .topline{height:68px}
+ .brand-symbol{width:36px;height:36px}
+ .brand-name strong{font-size:11px}.brand-name span{font-size:7px}
+ .header-right .sys-caption{display:none}
+ .main{padding-top:16px}
+ .console-art{min-height:220px}
+ .hero-copy{padding:27px 20px}
+ .home-title{font-size:58px}
+ .hero-subtitle{font-size:21px}
+ .command-line{align-items:stretch;flex-direction:column;gap:11px;margin-top:22px}
+ #run{width:100%}
+ #homeInfo{grid-template-columns:1fr 1fr}
+ .info-value{padding:12px}
+ #settingsPanel{grid-template-columns:1fr 1fr;gap:8px}
+ .execution-head{align-items:flex-start;flex-direction:column}
+ .execution-main{padding:24px 18px}
+ #loaderInfo{grid-template-columns:1fr 1fr}
+ #footer{flex-direction:column;gap:2px}
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<script>window.__wobAutoStart=false;</script>
+<script>
+window.__fbShowWelcomeNow = function () {
+  // Welcome splash removed; keep the hook safe for any caller.
+  try {
+    if (typeof window.__fbOnDone === 'function') window.__fbOnDone();
+    else document.body.className = 'done';
+  } catch (e) {}
+};
+window.jailbreakSuccess = function () {
+  try { sessionStorage.setItem('fb_jb_done', '1'); } catch (e) {}
+  try {
+    if (typeof window.__fbOnDone === 'function') {
+      window.__fbOnDone();
+      return;
+    }
+  } catch (e) {}
+  try { document.body.className = 'done'; } catch (e2) {}
+};
+</script>
+<script>try{document.title='AJ-14.4 | منصة تشغيل GoldHEN';}catch(e){}</script>
+
+<div class="shell">
+ <header class="masthead">
+  <div class="identity"><div class="aj-mark">AJ</div><div class="identity-copy"><strong>AJ SYSTEMS</strong><small>PLAYSTATION WEB HOST</small></div></div>
+  <div class="header-meta"><span class="system-label">CONTROL INTERFACE / 14.04</span><span class="ver-pill" id="appVer">AJ-14.4</span></div>
+ </header>
+
+ <div id="splash" aria-hidden="false">
+  <main class="main">
+   <section id="homeCard">
+    <div class="hero-copy">
+     <div class="hero-kicker">مكتب أحمد جاسم للألعاب &nbsp; / &nbsp; PLAYSTATION 4</div>
+     <h1 class="home-title"><span class="wk">AJ</span> 14.4</h1>
+     <div class="hero-subtitle">تشغيل GoldHEN</div>
+     <p class="hero-description">واجهة تشغيل مستقلة لجهاز PlayStation 4. يتم فحص إصدار النظام وتجهيز مسار 14.04 تلقائياً، مع عرض حالة التشغيل بصورة مباشرة.</p>
+     <div class="command-row"><button id="run" type="button">بدء التشغيل</button><p id="sub" aria-live="polite">يبدأ GoldHEN تلقائياً بعد اكتمال التجهيز · PS4 Pro غير مدعوم على 14.04</p></div>
+    </div>
+    <div class="hero-graphic" aria-hidden="true">
+     <div class="graphic-core"><strong>14.04</strong><span>GOLDHEN ENGINE</span></div>
+     <div class="graphic-index"><b>AJ / CORE 01</b><span>AF_UNIX · PS4</span></div>
+    </div>
+   </section>
+   <section id="homeInfo" aria-label="بيانات الجهاز">
+    <p class="label">قراءة النظام</p>
+    <div class="info-value"><span>طراز الجهاز</span><b id="hiModel">-</b></div>
+    <div class="info-value"><span>إصدار النظام</span><b id="hiFw">-</b></div>
+    <div class="info-value"><span>مسار التشغيل</span><b id="hiChain">-</b></div>
+   </section>
+  </main>
+ </div>
+
+ <main id="loader" hidden>
+  <header class="execution-header">
+   <div><div class="execution-eyebrow">AJ / EXECUTION SEQUENCE</div><h1 class="execution-title" id="titleMsg">PS4 AJ-14.4</h1></div>
+   <div class="execution-code">ENGINE 14.04 · GOLDHEN v2.4b19</div>
+  </header>
+  <section class="run-console">
+   <div class="run-main">
+    <div class="run-main-label">حالة عملية التشغيل</div>
+    <p id="status" aria-live="polite">جارٍ تجهيز بيئة التشغيل...</p>
+    <p id="msg" aria-live="polite">DONE</p>
+    <div id="successMsg" aria-live="polite">تم تفعيل GoldHEN</div>
+    <div id="failMsg" aria-live="polite">تعذر إكمال التشغيل. حدّث الصفحة وحاول مجدداً.</div>
+    <p id="elapsedMsg">0s</p>
+    <div id="runSteps" aria-label="مراحل التشغيل">
+     <span class="rstep" data-step="1">١. التجهيز</span>
+     <span class="rstep" data-step="2">٢. التشغيل</span>
+     <span class="rstep" data-step="3">٣. اكتمل</span>
+    </div>
+   </div>
+   <div class="run-side" aria-hidden="true"><div class="run-orbit">AJ / 14</div></div>
+  </section>
+  <section id="loaderInfo" aria-label="بيانات عملية التشغيل">
+   <p class="label">نتيجة الحمولة</p>
+   <div id="payloadList"><div id="plGoldhen" class="hi-chip off"><span class="k">GoldHEN</span><b id="plGoldhenTag">WAIT</b></div></div>
+   <div class="hi-row postjb-meta">
+    <div class="hi-chip"><span class="k">الطراز</span><b id="ldModel">-</b></div>
+    <div class="hi-chip"><span class="k">النظام</span><b id="ldFw">-</b></div>
+    <div class="hi-chip"><span class="k">المحرك</span><b id="ldChain">-</b></div>
+   </div>
+  </section>
+ </main>
+
+ <section class="settings" id="settingsPanel" aria-label="معلومات التشغيل">
+  <p class="label">مكوّنات النظام</p>
+  <div id="payloadTile"><span class="t">GoldHEN</span><span class="d" id="payloadVer">v2.4b19</span></div>
+  <p id="payloadHint">GoldHEN · Firmware 14.04</p>
+  <div class="recent-head"><p class="label slim">سجل التشغيل الأخير</p><span class="mini" id="historyClear" tabindex="0" role="button">مسح السجل</span></div>
+  <div id="historyList" class="history"></div>
+  <p id="historyEmpty">لا توجد محاولات مسجلة</p>
+ </section>
+
+ <footer id="footer">
+  <b>مكتب أحمد جاسم للألعاب</b>
+  <span class="footer-contact">07711013600 &nbsp; · &nbsp; 07735884550</span>
+  <small>المقدادية / حي العصري · العراق</small>
+  <small>Engine credits: X-F1REBALL-X · SaudiDos · Mansour · SiSTR0 / GoldHEN</small>
+ </footer>
+</div>
+<div id="wrap" style="display:none"><div id="state"></div><div id="out"></div></div>
+<div id="ramBox" style="display:none"></div><div id="spin"></div>
+<script>
+(function(){
+  var PAYLOAD = 'GoldHEN v2.4b19';
+  var CHAIN = 'Afterglow';
+  function isFw1404() {
+    var ua = navigator.userAgent || '';
+    var m = /PlayStation\s+4[\/ ](\d+)\.(\d+)/i.exec(ua);
+    if (!m) return false;
+    var minor = parseInt(m[2], 16).toString(16);
+    if (minor.length < 2) minor = '0' + minor;
+    return (m[1] + '.' + minor) === '14.04';
+  }
+  function isFw1405() {
+    var ua = navigator.userAgent || '';
+    var m = /PlayStation\s+4[\/ ](\d+)\.(\d+)/i.exec(ua);
+    if (!m) return false;
+    var minor = parseInt(m[2], 16).toString(16);
+    if (minor.length < 2) minor = '0' + minor;
+    return (m[1] + '.' + minor) === '14.05';
+  }
+  function alreadyDone() {
+    try { return sessionStorage.getItem('fb_jb_done') === '1'; } catch (e) { return false; }
+  }
+  var b = document.getElementById('run');
+  var elapsedMsgEl = document.getElementById('elapsedMsg');
+  var msgEl = document.getElementById('msg');
+  var successMsgEl = document.getElementById('successMsg');
+  var failMsgEl = document.getElementById('failMsg');
+  var statusEl = document.getElementById('status');
+  var splash = document.getElementById('splash');
+  var loader = document.getElementById('loader');
+  if (!b) return;
+
+  var KEY = 'fb-started';
+  var COUNT = 'fb-auto-n';
+  var AUTOKEY = 'ps4jb-autostart';
+  var MODELKEY = 'ps4jb-model';
+  var IPKEY = 'ps4jb-ip';
+  try { localStorage.removeItem(AUTOKEY); } catch (e) {}
+  function autoEnabled() { return false; }
+  var LIMIT = 10;
+  var starting = false;
+  var elapsedTimer = 0;
+  var elapsedStart = 0;
+
+  var elapsedFrozen = false;
+  var elapsedFinalMs = 0;
+  var HISTORY_KEY = 'ps4jb-run-history';
+  function formatElapsed(ms) {
+    var sec = Math.floor(Math.max(0, +ms) / 1000);
+    return sec + 's';
+  }
+  function formatLocalDateTime(ms) {
+    var d = new Date(typeof ms === 'number' ? ms : Date.now());
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return p(d.getMonth() + 1) + '-' + p(d.getDate())
+      + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function paintElapsed(str) {
+    if (elapsedMsgEl) elapsedMsgEl.textContent = str || '';
+  }
+  function startElapsed() {
+    if (elapsedFrozen) return;
+    if (elapsedStart && elapsedTimer) return;
+    elapsedFrozen = false;
+    elapsedFinalMs = 0;
+    elapsedStart = Date.now();
+    if (elapsedTimer) { clearInterval(elapsedTimer); elapsedTimer = 0; }
+    if (isFw1405()) {
+      clearAuto();
+      try { sessionStorage.removeItem('x1408s_try'); } catch (e1405) {}
+      try { sessionStorage.setItem('fb_1405_run_once', '1'); } catch (eR) {}
+      location.replace('1405/index.html');
+      return;
+    }
+    if (isFw1404()) {
+      paintElapsed('');
+      return;
+    }
+    paintElapsed(formatElapsed(0));
+    elapsedTimer = setInterval(function () {
+      if (!elapsedStart || elapsedFrozen) return;
+      paintElapsed(formatElapsed(Date.now() - elapsedStart));
+    }, 1000);
+  }
+  function freezeElapsed() {
+    if (elapsedFrozen) return;
+    if (!elapsedStart) return;
+    elapsedFrozen = true;
+    if (elapsedTimer) { clearInterval(elapsedTimer); elapsedTimer = 0; }
+    elapsedFinalMs = Math.max(0, Date.now() - elapsedStart);
+    paintElapsed(formatElapsed(elapsedFinalMs));
+  }
+  function stopElapsed() {
+    if (elapsedFrozen) {
+      paintElapsed(formatElapsed(elapsedFinalMs || 0));
+      return;
+    }
+    if (elapsedTimer) { clearInterval(elapsedTimer); elapsedTimer = 0; }
+    if (elapsedStart) paintElapsed(formatElapsed(Date.now() - elapsedStart));
+  }
+
+  function setRunStep(step) {
+    try {
+      var box = document.getElementById('runSteps');
+      if (!box) return;
+      var spans = box.getElementsByTagName('span');
+      for (var i = 0; i < spans.length; i++) {
+        var n = parseInt(spans[i].getAttribute('data-step'), 10);
+        if (n < step) spans[i].className = 'rstep done';
+        else if (n === step) spans[i].className = (step === 3) ? 'rstep done' : 'rstep active';
+        else spans[i].className = 'rstep';
+      }
+    } catch (e) {}
+  }
+  window.__fbSetStep = setRunStep;
+
+  window.__fbStartElapsed = function () {
+    try {
+      elapsedFrozen = false;
+      elapsedFinalMs = 0;
+      elapsedStart = 0;
+      if (elapsedTimer) { clearInterval(elapsedTimer); elapsedTimer = 0; }
+      startElapsed();
+      if (statusEl) statusEl.textContent = 'Please wait...';
+      setRunStep(2);
+    } catch (e) {}
+  };
+
+  function loadHistory() {
+    try {
+      var raw = localStorage.getItem(HISTORY_KEY) || '[]';
+      var arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function saveHistoryEntry(entry) {
+    var arr = loadHistory();
+    if (entry && !entry.ts) entry.ts = Date.now();
+    arr.unshift(entry);
+    if (arr.length > 12) arr = arr.slice(0, 12);
+    try { localStorage.setItem(HISTORY_KEY, JSON.stringify(arr)); } catch (e) {}
+    renderHistory();
+  }
+  function recordRun(result) {
+    var ms = elapsedFinalMs || (elapsedStart ? (Date.now() - elapsedStart) : 0);
+    var fw = '-';
+    try {
+      var el = document.getElementById('hiFw');
+      if (el && el.textContent) fw = el.textContent;
+    } catch (e) {}
+    saveHistoryEntry({
+      ts: Date.now(),
+      chain: CHAIN || 'Afterglow',
+      fw: fw,
+      result: result,
+      ms: ms,
+      duration: formatElapsed(ms)
+    });
+  }
+  function renderHistory() {
+    var list = document.getElementById('historyList');
+    var empty = document.getElementById('historyEmpty');
+    if (!list) return;
+    var arr = loadHistory();
+    list.innerHTML = '';
+    if (!arr.length) {
+      if (empty) empty.hidden = false;
+      return;
+    }
+    if (empty) empty.hidden = true;
+    for (var i = 0; i < Math.min(arr.length, 6); i++) {
+      var e = arr[i];
+      var row = document.createElement('div');
+      row.className = 'hrow';
+      var left = document.createElement('span');
+      left.className = 'hmeta';
+      if (e.ts) {
+        var ds = document.createElement('span');
+        ds.className = 'hdate';
+        ds.textContent = formatLocalDateTime(e.ts);
+        left.appendChild(ds);
+      }
+      var right = document.createElement('span');
+      var cls = e.result === 'ok' ? 'ok' : 'fail';
+      right.className = cls + ' hdur';
+      var dur = e.duration || (e.ms != null ? formatElapsed(e.ms) : '');
+      right.textContent = (e.result === 'ok' ? 'OK' : 'FAIL') + (dur ? ('  ' + dur) : '');
+      row.appendChild(left);
+      row.appendChild(right);
+      list.appendChild(row);
+    }
+  }
+  window.__fbRecordRun = recordRun;
+
+  function clearHistory() {
+    try { localStorage.setItem(HISTORY_KEY, '[]'); } catch (e) {}
+    renderHistory();
+  }
+  (function bindHistoryClear() {
+    var btn = document.getElementById('historyClear');
+    if (!btn) return;
+    function go() { if (!window.confirm || window.confirm('Clear run history?')) clearHistory(); }
+    btn.onclick = go;
+    btn.onkeydown = function (e) {
+      var k = e.keyCode || e.which;
+      if (k === 13 || k === 32) { go(); if (e.preventDefault) e.preventDefault(); }
+    };
+  })();
+
+  function setText(id, v) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = v || '-';
+  }
+
+  function cookieGet(name) {
+    try {
+      var parts = String(document.cookie || '').split(';');
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts[i].replace(/^\s+/, '');
+        if (p.indexOf(name + '=') === 0) return decodeURIComponent(p.slice(name.length + 1));
+      }
+    } catch (e) {}
+    return '';
+  }
+  function cookieSet(name, val) {
+    var s = name + '=' + encodeURIComponent(val) + '; path=/; max-age=31536000';
+    try { if (location.protocol === 'https:') s += '; Secure'; } catch (e) {}
+    try { document.cookie = s; } catch (e2) {}
+  }
+  function qsGet(name) {
+    try {
+      var q = location.search || '';
+      if (q.charAt(0) === '?') q = q.slice(1);
+      if (!q) return '';
+      var parts = q.split('&');
+      for (var i = 0; i < parts.length; i++) {
+        var kv = parts[i].split('=');
+        var k = kv[0] || '';
+        try { k = decodeURIComponent(k); } catch (e0) {}
+        if (k === name) {
+          var v = kv.length > 1 ? kv.slice(1).join('=') : '';
+          try { return decodeURIComponent(v); } catch (e1) { return v; }
+        }
+      }
+    } catch (e) {}
+    return '';
+  }
+  function qsSet(model, ip) {
+    try {
+      var q = location.search || '';
+      if (q.charAt(0) === '?') q = q.slice(1);
+      var map = {};
+      if (q) {
+        var parts = q.split('&');
+        for (var i = 0; i < parts.length; i++) {
+          if (!parts[i]) continue;
+          var kv = parts[i].split('=');
+          var k = kv[0] || '';
+          try { k = decodeURIComponent(k); } catch (e0) {}
+          var v = kv.length > 1 ? kv.slice(1).join('=') : '';
+          try { v = decodeURIComponent(v); } catch (e1) {}
+          map[k] = v;
+        }
+      }
+      if (model) map.m = model; else if (model === '') delete map.m;
+      if (ip) map.ip = ip; else if (ip === '') delete map.ip;
+      var out = [];
+      for (var k2 in map) {
+        if (!Object.prototype.hasOwnProperty.call(map, k2)) continue;
+        out.push(encodeURIComponent(k2) + '=' + encodeURIComponent(map[k2]));
+      }
+      var search = out.length ? ('?' + out.join('&')) : '';
+      history.replaceState(null, '', location.pathname + search + (location.hash || ''));
+    } catch (e) {}
+  }
+  var IDB_NAME = 'ps4jb';
+  var IDB_STORE = 'kv';
+  function idbOpen(cb) {
+    try {
+      if (isFw1404() || !window.indexedDB) { cb(null); return; }
+      var req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = function (e) {
+        var db = e.target.result;
+        if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+      };
+      req.onsuccess = function (e) { cb(e.target.result); };
+      req.onerror = function () { cb(null); };
+    } catch (e) { cb(null); }
+  }
+  function idbSet(key, val) {
+    idbOpen(function (db) {
+      if (!db) return;
+      try {
+        var tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put(String(val || ''), key);
+      } catch (e) {}
+    });
+  }
+  function idbGet(key, cb) {
+    idbOpen(function (db) {
+      if (!db) { cb(''); return; }
+      try {
+        var tx = db.transaction(IDB_STORE, 'readonly');
+        var r = tx.objectStore(IDB_STORE).get(key);
+        r.onsuccess = function () { cb(r.result ? String(r.result) : ''); };
+        r.onerror = function () { cb(''); };
+      } catch (e) { cb(''); }
+    });
+  }
+  function normalizeModel(v) {
+    if (!v) return '';
+    v = String(v);
+    try { v = decodeURIComponent(v); } catch (e) {}
+    v = v.replace(/\s+/g, ' ').trim();
+    if (v === 'Fat' || v === 'Slim' || v === 'Pro') return v;
+    var pipe = /^(CUH-[A-Z0-9]+)\|(Fat|Slim|Pro)$/i.exec(v);
+    if (pipe) return pipe[1].toUpperCase() + '|' + pipe[2];
+    var spaced = /^(CUH-[A-Z0-9]+)\s*[--\-]?\s*(Fat|Slim|Pro)$/i.exec(v);
+    if (spaced) return spaced[1].toUpperCase() + '|' + spaced[2];
+    var only = /(CUH-?[A-Z0-9]+)/i.exec(v);
+    if (only) {
+      var code = only[1].toUpperCase().replace(/^CUH(?!-)/, 'CUH-');
+      var k = (typeof kindFromCuh === 'function') ? kindFromCuh(code) : '';
+      return k ? (code + '|' + k) : code;
+    }
+    return '';
+  }
+  function kindFromCuh(code) {
+    var m = /CUH-?(\d{2})/i.exec(String(code || ''));
+    if (!m) return '';
+    var n = parseInt(m[1], 10);
+    if (n >= 70) return 'Pro';
+    if (n >= 20) return 'Slim';
+    if (n >= 10) return 'Fat';
+    return '';
+  }
+  function displayModel(v) {
+    if (!v) return '';
+    if (v === 'Fat' || v === 'Slim' || v === 'Pro') return v;
+    var pipe = /^(CUH-[A-Z0-9]+)\|(Fat|Slim|Pro)$/i.exec(v);
+    if (pipe) return pipe[1].toUpperCase() + ' - ' + pipe[2];
+    var spaced = /^(CUH-[A-Z0-9]+)\s+(Fat|Slim|Pro)$/i.exec(v);
+    if (spaced) return spaced[1].toUpperCase() + ' - ' + spaced[2];
+    var only = /^(CUH-[A-Z0-9]+)$/i.exec(v);
+    if (only) {
+      var code = only[1].toUpperCase();
+      var k = kindFromCuh(code);
+      return k ? (code + ' - ' + k) : code;
+    }
+    return String(v);
+  }
+  function cachedModel() {
+    try {
+      var v = normalizeModel(localStorage.getItem(MODELKEY) || '');
+      if (v) return v;
+    } catch (e) {}
+    return normalizeModel(cookieGet(MODELKEY));
+  }
+  function syncPersistUrl() {
+    var m = cachedModel() || '';
+    var ip = '';
+    try { ip = window.__fbIp || localStorage.getItem(IPKEY) || ''; } catch (e) { ip = window.__fbIp || ''; }
+    if (!ip) ip = cookieGet(IPKEY) || '';
+    qsSet(m || null, ip || null);
+  }
+  function saveModel(kind) {
+    var v = normalizeModel(kind);
+    if (!v) return;
+    try { localStorage.setItem(MODELKEY, v); } catch (e) {}
+    cookieSet(MODELKEY, v);
+    idbSet(MODELKEY, v);
+    syncPersistUrl();
+    detectInfo();
+  }
+  function saveIp(ip) {
+    if (!ip || ip === '-' || ip === '0.0.0.0' || String(ip).indexOf('127.') === 0) return;
+    try { localStorage.setItem(IPKEY, ip); } catch (e) {}
+    cookieSet(IPKEY, ip);
+    idbSet(IPKEY, ip);
+    window.__fbIp = ip;
+    syncPersistUrl();
+    detectInfo();
+  }
+  window.__fbSaveModel = saveModel;
+  window.__fbSaveIp = saveIp;
+  (function loadPersisted() {
+    var m = cachedModel();
+    var ip = '';
+    try { ip = localStorage.getItem(IPKEY) || ''; } catch (e) {}
+    if (!ip) ip = cookieGet(IPKEY) || '';
+    if (!m) {
+      var um = normalizeModel(qsGet('m'));
+      if (um) {
+        try { localStorage.setItem(MODELKEY, um); } catch (e1) {}
+        cookieSet(MODELKEY, um);
+        idbSet(MODELKEY, um);
+        m = um;
+      }
+    }
+    if (!ip) {
+      var uip = qsGet('ip');
+      if (uip && uip !== '0.0.0.0' && String(uip).indexOf('127.') !== 0) {
+        try { localStorage.setItem(IPKEY, uip); } catch (e2) {}
+        cookieSet(IPKEY, uip);
+        idbSet(IPKEY, uip);
+        ip = uip;
+      }
+    }
+    if (ip) window.__fbIp = ip;
+    if (!m) {
+      idbGet(MODELKEY, function (vm) {
+        vm = normalizeModel(vm);
+        if (!vm || cachedModel()) return;
+        try { localStorage.setItem(MODELKEY, vm); } catch (e3) {}
+        cookieSet(MODELKEY, vm);
+        detectInfo();
+      });
+    }
+    if (!ip) {
+      idbGet(IPKEY, function (vi) {
+        if (!vi || window.__fbIp) return;
+        if (vi === '0.0.0.0' || String(vi).indexOf('127.') === 0) return;
+        try { localStorage.setItem(IPKEY, vi); } catch (e4) {}
+        cookieSet(IPKEY, vi);
+        window.__fbIp = vi;
+        detectInfo();
+      });
+    }
+  })();
+
+  function detectInfo() {
+    var ua = navigator.userAgent || '';
+    var fw = '-';
+    var model = '-';
+    var m = /PlayStation\s*4[\/\s]+(\d+\.\d+)/i.exec(ua);
+    if (m) { fw = m[1]; model = 'PlayStation 4'; }
+    else if (/PlayStation\s*4/i.test(ua)) { model = 'PlayStation 4'; }
+    else if (/PlayStation\s*5/i.test(ua)) {
+      model = 'PlayStation 5';
+      var m5 = /PlayStation\s*5[\/\s]+(\d+\.\d+)/i.exec(ua);
+      if (m5) fw = m5[1];
+    }
+    var kind = cachedModel();
+    if (kind) model = displayModel(kind) || kind;
+    else if (!model || model === '-') model = 'PlayStation 4';
+    CHAIN = isFw1405() ? 'FontFace' : (isFw1404() ? 'AF_UNIX' : 'Afterglow');
+    setText('hiModel', model);
+    setText('hiFw', fw);
+    setText('hiChain', CHAIN);
+    setText('ldModel', model);
+    setText('ldFw', fw);
+    setText('ldChain', CHAIN);
+    if (fw && fw !== '-') {
+      setText('appVer', 'AJ-14.4');
+      var ht = document.querySelector('.home-title');
+      if (ht) ht.textContent = 'AJ-14.4 · PS4 ' + fw;
+      var tm = document.getElementById('titleMsg');
+      if (tm) tm.textContent = 'AJ-14.4 · PS4 ' + fw;
+      var ph = document.getElementById('payloadHint');
+      if (ph) ph.textContent = 'GoldHEN for FW ' + fw;
+    }
+  }
+  detectInfo();
+
+  renderHistory();
+
+  (function detectIp() {
+    if (isFw1404() || isFw1405()) return;
+    var RTC = window.RTCPeerConnection || window.webkitRTCPeerConnection;
+    if (!RTC) return;
+    var pc;
+    try {
+      pc = new RTC({ iceServers: [] });
+    } catch (e) { return; }
+    function take(c) {
+      if (!c) return;
+      var m = /([0-9]{1,3}(?:\.[0-9]{1,3}){3})/.exec(c);
+      if (!m) return;
+      var ip = m[1];
+      if (ip === '0.0.0.0' || ip.indexOf('127.') === 0) return;
+      window.__fbIp = ip;
+      detectInfo();
+    }
+    try {
+      pc.createDataChannel('x');
+      pc.onicecandidate = function (ev) {
+        if (ev && ev.candidate && ev.candidate.candidate) take(ev.candidate.candidate);
+      };
+      pc.createOffer().then(function (o) { return pc.setLocalDescription(o); }).catch(function () {});
+      setTimeout(function () {
+        try {
+          var s = pc.localDescription && pc.localDescription.sdp;
+          if (s) {
+            var lines = s.split('\n');
+            for (var i = 0; i < lines.length; i++) {
+              if (lines[i].indexOf('c=IN IP4 ') === 0) take(lines[i]);
+            }
+          }
+        } catch (e2) {}
+        try { pc.close(); } catch (e3) {}
+      }, 800);
+    } catch (e4) {
+      try { pc.close(); } catch (e5) {}
+    }
+  })();
+
+  function showLoader() {
+    if (splash) { splash.hidden = true; splash.setAttribute('aria-hidden', 'true'); }
+    if (loader) { loader.hidden = false; }
+  }
+
+  function setPayloadTag(tag, cls) {
+    var el = document.getElementById('plGoldhenTag');
+    var chip = document.getElementById('plGoldhen');
+    if (el) el.textContent = tag;
+    if (chip) chip.className = 'hi-chip' + (cls ? (' ' + cls) : ' off');
+  }
+  window.__fbSetPayload = function (ok) {
+    if (ok) setPayloadTag('LOADED', 'on');
+    else setPayloadTag('FAIL', 'off');
+  };
+
+  function clearAuto() {
+    try { sessionStorage.removeItem(KEY); } catch (e) {}
+    try { sessionStorage.removeItem(COUNT); } catch (e) {}
+  }
+  function markStarted() {
+    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+  }
+  function wasStarted() {
+    try { return sessionStorage.getItem(KEY) === '1'; } catch (e) { return false; }
+  }
+  function autoCount() {
+    try { return parseInt(sessionStorage.getItem(COUNT) || '0', 10) || 0; } catch (e) { return 0; }
+  }
+  function bumpAuto() {
+    var n = autoCount() + 1;
+    try { sessionStorage.setItem(COUNT, String(n)); } catch (e) {}
+    return n;
+  }
+  function applyRetryStyle() {
+    if (!wasStarted()) return;
+    b.textContent = 'إعادة المحاولة';
+    b.className = 'retry';
+    var sub = document.getElementById('sub');
+    if (sub) sub.textContent = 'اضغط لإعادة المحاولة عند الجاهزية';
+    detectInfo();
+  }
+  window.__fbShowRetry = function () { applyRetryStyle(); };
+
+  function startOnce() {
+    if (!isFw1404()) {
+      if (statusEl) statusEl.textContent = 'هذه الصفحة مخصصة للبرنامج 14.04 فقط';
+      var unsupportedSub = document.getElementById('sub');
+      if (unsupportedSub) unsupportedSub.textContent = 'افتح AJ-14.4 من جهاز PS4 بنظام 14.04';
+      return;
+    }
+    if (starting || b.disabled || alreadyDone()) return;
+    if (document.body.className.indexOf('done') >= 0) return;
+    starting = true;
+    b.disabled = true;
+    document.body.className = 'running';
+    showLoader();
+    setPayloadTag('WAIT', 'off');
+    if (elapsedMsgEl) elapsedMsgEl.textContent = '';
+    if (statusEl) statusEl.textContent = 'جارٍ تجهيز بيئة التشغيل...';
+    setRunStep(1);
+    /* Timer starts only when the real jailbreak chain begins (__fbStartElapsed). */
+    detectInfo();
+    if (isFw1404()) {
+      window.selectedPayload = 'goldhen';
+      window.__fbRunning1404 = true;
+      window.__fbFail1404Once = 0;
+      try {
+        var rawQuery = location.search || location.hash.slice(1);
+        var origParams = new URLSearchParams(rawQuery);
+        origParams.delete('webhook');
+        origParams.delete('webhook_ck');
+        var origQs = origParams.toString();
+        var origUrl = location.pathname + (origQs ? ((location.search ? '?' : '#') + origQs) : '');
+        var q1404 = new URLSearchParams(rawQuery);
+        q1404.delete('webhook');
+        q1404.delete('webhook_ck');
+        q1404.set('payload', 'goldhen');
+        if (!q1404.has('h1')) q1404.set('h1', '1');
+        if (!q1404.has('repl')) q1404.set('repl', '1');
+        if (!q1404.has('verbose')) q1404.set('verbose', '0');
+        if (!q1404.has('slots')) q1404.set('slots', '5000000');
+        if (!q1404.has('primattempts')) q1404.set('primattempts', '3');
+        var qs1404 = q1404.toString();
+        window.__gr1404Query = qs1404;
+        try {
+          history.replaceState(null, '', location.pathname + (location.search ? '?' : '#') + qs1404);
+        } catch (eR1) {
+          window.__gr1404ReplaceErr = String((eR1 && eR1.message) || eR1);
+        }
+        if (location.search.indexOf('slots=') < 0 && location.hash.indexOf('slots=') < 0) {
+          try { location.hash = qs1404; } catch (eR2) {}
+        }
+        window.__cleanBar = function () {
+          try { history.replaceState(null, '', origUrl); } catch (eR3) {}
+        };
+      } catch (eQ) {}
+      try { if (typeof window.__fbStartElapsed === 'function') window.__fbStartElapsed(); } catch (eE) {}
+      var s14 = document.createElement('script');
+      s14.type = 'module';
+      s14.src = './js/jb.js';
+      s14.onerror = function () {
+        starting = false;
+        window.__fbRunning1404 = false;
+        freezeElapsed();
+        try { recordRun('fail'); } catch (eR) {}
+        stopElapsed();
+        document.body.className = 'fail';
+        showLoader();
+        setPayloadTag('FAIL', 'off');
+        if (msgEl) { msgEl.textContent = 'FAILED'; msgEl.className = 'bad'; }
+        if (failMsgEl) failMsgEl.style.display = 'block';
+        clearAuto();
+        detectInfo();
+      };
+      document.body.appendChild(s14);
+      return;
+    }
+    var s = document.createElement('script');
+    s.src = 'src/main.js?v=ghb19';
+    s.onload = function () {
+      try { if (typeof window.__wobStart === 'function') window.__wobStart(); } catch (e) {}
+    };
+    s.onerror = function () {
+      starting = false;
+      freezeElapsed();
+      try { recordRun('fail'); } catch (eR) {}
+      stopElapsed();
+      document.body.className = 'fail';
+      showLoader();
+      setPayloadTag('FAIL', 'off');
+      if (msgEl) { msgEl.textContent = 'FAILED'; msgEl.className = 'bad'; }
+      if (failMsgEl) failMsgEl.style.display = 'block';
+      clearAuto();
+      detectInfo();
+    };
+    document.body.appendChild(s);
+  }
+
+  b.onclick = function () {
+    try { if (sessionStorage.getItem('fb_jb_done') === '1') { var s=document.getElementById('sub'); if (s) s.textContent='تم تفعيل GoldHEN في هذه الجلسة. أغلق المتصفح قبل إعادة المحاولة.'; return; } } catch (e) {}
+
+    if (b.disabled) return;
+    try { sessionStorage.setItem(COUNT, '0'); } catch (e) {}
+    markStarted();
+    startOnce();
+  };
+
+  window.__fbOnSoftFail = function () {
+    if (!wasStarted()) return;
+    if (document.body.className.indexOf('done') >= 0) { clearAuto(); return; }
+    freezeElapsed();
+    stopElapsed();
+    setPayloadTag('WAIT', 'off');
+    applyRetryStyle();
+    var n = bumpAuto();
+    if (n > LIMIT) {
+      try { recordRun('fail'); } catch (eR) {}
+      starting = false;
+      try {
+        var bb = document.getElementById('run');
+        if (bb) { bb.disabled = false; applyRetryStyle(); }
+      } catch (e) {}
+      return;
+    }
+    /* Only log the final give-up - intermediate auto-retries clutter Recent. */
+    if (statusEl) statusEl.textContent = 'إعادة المحاولة (' + n + '/' + LIMIT + ')...';
+    /* Same short gap as origin/master (repo almost lands first try). */
+    setTimeout(function () {
+      try { location.reload(); } catch (e) {}
+    }, 100);
+  };
+
+  window.__fbOnDone = function () {
+    try { setRunStep(3); } catch (eSt) {}
+    if (window.__fbDoneOnce) return;
+    window.__fbDoneOnce = 1;
+    if (isFw1404()) {
+      try { if (bodyObs) bodyObs.disconnect(); } catch (eO) {}
+    }
+    try { sessionStorage.setItem('fb_jb_done', '1'); } catch (eS) {}
+    clearAuto();
+    freezeElapsed();
+    try { recordRun('ok'); } catch (eR) {}
+    stopElapsed();
+    try { if (typeof window.__fbSetPayload === 'function') window.__fbSetPayload(true); } catch (e) {}
+    /* Stay on the loader card showing the ٣. اكتمل state and elapsed time. */
+    try { document.body.className = 'done'; } catch (eB) {}
+    try { showLoader(); } catch (eL) {}
+    try { detectInfo(); } catch (eI) {}
+    try { setTimeout(function () { try { window.close(); } catch (closeErr) {} }, 1200); } catch (closeTimerErr) {}
+  };
+  var hide = function () {
+    var w = document.getElementById('wrap');
+    var o = document.getElementById('out');
+    var r = document.getElementById('ramBox');
+    if (w) { w.style.display = 'none'; w.hidden = true; }
+    if (o) { o.style.display = 'none'; }
+    if (r) { r.style.display = 'none'; }
+    if (document.body.className.indexOf('log') >= 0) {
+      document.body.className = document.body.className.replace(/\blog\b/g, '').replace(/^\s+|\s+$/g, '');
+      if (document.body.className.indexOf('done') < 0 && document.body.className.indexOf('fail') < 0) {
+        document.body.className = (document.body.className + ' running').replace(/^\s+/, '');
+      }
+    }
+    if (window.__fbRunning1404) {
+      var cls = ' ' + String(document.body.className || '') + ' ';
+      if (cls.indexOf(' done ') >= 0 && !window.__fbDoneOnce) {
+        window.__fbRunning1404 = false;
+        try { if (typeof window.__fbOnDone === 'function') window.__fbOnDone(); } catch (eD) {}
+      } else if (cls.indexOf(' fail ') >= 0 && !window.__fbFail1404Once) {
+        window.__fbFail1404Once = 1;
+        window.__fbRunning1404 = false;
+        starting = false;
+        freezeElapsed();
+        try { recordRun('fail'); } catch (eF) {}
+        stopElapsed();
+        showLoader();
+        setPayloadTag('FAIL', 'off');
+        if (msgEl) { msgEl.textContent = 'FAILED'; msgEl.className = 'bad'; }
+        if (failMsgEl) failMsgEl.style.display = 'block';
+        clearAuto();
+        detectInfo();
+      }
+    }
+  };
+  hide();
+  var bodyObs = null;
+  if (typeof MutationObserver !== 'undefined') {
+    bodyObs = new MutationObserver(hide);
+    bodyObs.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  /* AppCache offline handler */
+  (function bindAppCache() {
+    var ac = window.applicationCache;
+    if (!ac) return;
+    function setSub(t) {
+      if (starting || alreadyDone()) return;
+      var el = document.getElementById('sub');
+      if (el) el.textContent = t;
+    }
+    ac.addEventListener('downloading', function () { setSub('Caching offline files...'); }, false);
+    ac.addEventListener('progress', function (e) {
+      if (e && e.total) setSub('Caching ' + Math.round(e.loaded / e.total * 100) + '%...');
+    }, false);
+    ac.addEventListener('cached', function () { setSub('Cached offline - Press Start when ready'); }, false);
+    ac.addEventListener('noupdate', function () { setSub('Offline cache ready - Press Start'); }, false);
+    ac.addEventListener('updateready', function () {
+      try { ac.swapCache(); } catch (e) {}
+      setSub('Cache updated - Reloading...');
+      setTimeout(function () { window.location.reload(); }, 500);
+    }, false);
+  })();
+
+  if (alreadyDone()) {
+    b.disabled = true;
+    var subDone = document.getElementById('sub');
+    if (subDone) subDone.textContent = 'تم تفعيل GoldHEN في هذه الجلسة.';
+  } else if (wasStarted() && document.body.className.indexOf('done') < 0) {
+    applyRetryStyle();
+    setTimeout(function () { startOnce(); }, 250);
+  } else {
+    var ajAutoScheduled = false;
+    function ajScheduleAutoStart() {
+      if (ajAutoScheduled || alreadyDone() || wasStarted() || starting || !isFw1404()) return;
+      ajAutoScheduled = true;
+      var remaining = 3;
+      var sub = document.getElementById('sub');
+      function paint() {
+        if (sub) sub.textContent = remaining > 0
+          ? 'يبدأ GoldHEN تلقائياً خلال ' + remaining + ' ثوانٍ'
+          : 'بدء تشغيل GoldHEN...';
+      }
+      paint();
+      var countdownTimer = setInterval(function () {
+        remaining -= 1;
+        paint();
+        if (remaining <= 0) {
+          clearInterval(countdownTimer);
+          if (!alreadyDone() && !wasStarted() && !starting) startOnce();
+        }
+      }, 1000);
+    }
+    var ajCache = null;
+    try { ajCache = window.applicationCache || null; } catch (e) {}
+    if (!ajCache || !document.documentElement.hasAttribute('manifest')
+        || ajCache.status === ajCache.IDLE
+        || ajCache.status === ajCache.UNCACHED) {
+      ajScheduleAutoStart();
+    } else if (ajCache.status !== ajCache.UPDATEREADY) {
+      ['cached','noupdate','error','obsolete'].forEach(function (eventName) {
+        try { ajCache.addEventListener(eventName, ajScheduleAutoStart, false); } catch (e) {}
+      });
+    }
+  }
+})();
+</script>
+
+</body>
+</html
+<div class="app-shell">
+ <header class="topline">
+  <div class="brand"><div class="brand-symbol">AJ</div><div class="brand-name"><strong>AJ SYSTEMS</strong><span>PLAYSTATION WEB HOST</span></div></div>
+  <div class="header-right"><span class="sys-caption">CONTROL / 14.04</span><span class="ver-pill" id="appVer">AJ-14.4</span></div>
+ </header>
+ <div id="splash" aria-hidden="false">
+  <main class="main">
+   <section id="homeCard">
+    <div class="hero-copy">
+     <div class="hero-kicker">مكتب أحمد جاسم للألعاب &nbsp; / &nbsp; PLAYSTATION 4</div>
+     <h1 class="home-title"><span class="wk">AJ</span> 14.4</h1>
+     <div class="hero-subtitle">منصة تشغيل GoldHEN</div>
+     <p class="hero-description">فحص مباشر لإصدار جهاز PlayStation 4، وتجهيز مسار التشغيل المستقل للنظام 14.04. واجهة مخصصة لشاشة الجهاز، تعرض حالة التشغيل ومعلومات النظام بوضوح.</p>
+     <div class="command-line"><button id="run" type="button">بدء تشغيل GoldHEN</button><p id="sub" aria-live="polite">يبدأ GoldHEN تلقائياً بعد اكتمال التجهيز · PS4 Pro غير مدعوم على 14.04</p></div>
+    </div>
+    <div class="console-art" aria-hidden="true">
+     <svg class="console-svg" viewBox="0 0 460 360" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+       <linearGradient id="ps4front" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#333c57"/><stop offset=".48" stop-color="#161d31"/><stop offset="1" stop-color="#080d19"/></linearGradient>
+       <linearGradient id="ps4side" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#485575"/><stop offset="1" stop-color="#171f34"/></linearGradient>
+       <linearGradient id="ps4light" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#70e0e8"/><stop offset=".5" stop-color="#9d9fff"/><stop offset="1" stop-color="#70e0e8"/></linearGradient>
+       <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <ellipse cx="228" cy="308" rx="176" ry="18" fill="#02050c" opacity=".65"/>
+      <path d="M80 112 L283 53 L389 102 L178 166 Z" fill="#48536e" stroke="#7280a0" stroke-opacity=".55"/>
+      <path d="M80 112 L178 166 L178 250 L80 195 Z" fill="url(#ps4side)" stroke="#4c5a7d" stroke-opacity=".6"/>
+      <path d="M178 166 L389 102 L389 188 L178 250 Z" fill="url(#ps4front)" stroke="#4c5a7d" stroke-opacity=".6"/>
+      <path d="M91 203 L181 253 L181 282 L91 231 Z" fill="#29334d" stroke="#647293" stroke-opacity=".5"/>
+      <path d="M181 253 L389 191 L389 218 L181 282 Z" fill="#0c1222" stroke="#53617f" stroke-opacity=".55"/>
+      <path d="M178 246 L383 185" stroke="url(#ps4light)" stroke-width="3" filter="url(#glow)"/>
+      <path d="M182 256 L382 197" stroke="#a8b3fa" stroke-opacity=".35" stroke-width="1"/>
+      <path d="M97 107 L282 53" stroke="#a8b6df" stroke-opacity=".5" stroke-width="1"/>
+      <text x="268" y="150" fill="#b4c0e7" font-size="17" font-family="Arial" font-weight="700" letter-spacing="4" transform="rotate(-17 268 150)">PLAYSTATION</text>
+      <text x="265" y="178" fill="#7281a7" font-size="10" font-family="Arial" letter-spacing="5" transform="rotate(-17 265 178)">AJ EDITION</text>
+      <path d="M90 115 L178 164" stroke="#d0d9ff" stroke-opacity=".22" stroke-width="1"/>
+      <path d="M92 190 L178 239" stroke="#70e0e8" stroke-opacity=".4" stroke-width="1"/>
+     </svg>
+     <div class="art-label"><b>AJ / HARDWARE INTERFACE</b><span>FW 14.04 · AF_UNIX</span></div>
+    </div>
+   </section>
+   <section id="homeInfo" aria-label="بيانات الجهاز">
+    <p class="label">قراءة النظام</p>
+    <div class="info-value"><span>طراز الجهاز</span><b id="hiModel">-</b></div>
+    <div class="info-value"><span>إصدار النظام</span><b id="hiFw">-</b></div>
+    <div class="info-value"><span>مسار التشغيل</span><b id="hiChain">-</b></div>
+   </section>
+  </main>
+ </div>
+ <main id="loader" hidden>
+  <header class="execution-head">
+   <div><div class="execution-tag">AJ / EXECUTION SEQUENCE</div><h1 id="titleMsg">AJ 14.4 · PS4</h1></div>
+   <div class="execution-build">GOLDHEN v2.4b19 &nbsp; / &nbsp; ENGINE 14.04</div>
+  </header>
+  <section class="execution-workspace">
+   <div class="execution-main">
+    <div class="execution-main-label">حالة عملية التشغيل</div>
+    <p id="status" aria-live="polite">جارٍ تجهيز بيئة التشغيل...</p>
+    <p id="msg" aria-live="polite">DONE</p>
+    <div id="successMsg" aria-live="polite">تم تفعيل GoldHEN</div>
+    <div id="failMsg" aria-live="polite">تعذر إكمال التشغيل. حدّث الصفحة وحاول مجدداً.</div>
+    <p id="elapsedMsg">0s</p>
+    <div id="runSteps" aria-label="مراحل التشغيل">
+     <span class="rstep" data-step="1">١. التجهيز</span><span class="rstep" data-step="2">٢. التشغيل</span><span class="rstep" data-step="3">٣. اكتمل</span>
+    </div>
+   </div>
+   <div class="execution-visual" aria-hidden="true"><div class="execution-dial"><strong>AJ</strong><span>PROCESSING</span></div></div>
+  </section>
+  <section id="loaderInfo" aria-label="بيانات عملية التشغيل">
+   <p class="label">نتيجة الحمولة</p>
+   <div id="payloadList"><div id="plGoldhen" class="hi-chip off"><span class="k">GoldHEN</span><b id="plGoldhenTag">WAIT</b></div></div>
+   <p class="label">بيانات الجهاز</p>
+   <div class="hi-row postjb-meta">
+    <div class="hi-chip"><span class="k">الطراز</span><b id="ldModel">-</b></div>
+    <div class="hi-chip"><span class="k">النظام</span><b id="ldFw">-</b></div>
+    <div class="hi-chip"><span class="k">المحرك</span><b id="ldChain">-</b></div>
+   </div>
+  </section>
+ </main>
+ <section id="settingsPanel" aria-label="معلومات التشغيل">
+  <p class="label">الإضافة النشطة</p>
+  <div id="payloadTile"><span class="t">GoldHEN</span><span class="d" id="payloadVer">v2.4b19</span></div>
+  <p id="payloadHint">GoldHEN · Firmware 14.04</p>
+  <div class="recent-head"><p class="label slim">سجل التشغيل</p><span class="mini" id="historyClear" tabindex="0" role="button">مسح السجل</span></div>
+  <div id="historyList" class="history"></div>
+  <p id="historyEmpty">لا توجد محاولات مسجلة</p>
+ </section>
+ <footer id="footer">
+  <b>مكتب أحمد جاسم للألعاب</b>
+  <span class="contact">07711013600 &nbsp; · &nbsp; 07735884550</span>
+  <small>المقدادية / حي العصري · العراق</small>
+  <small>Engine credits: X-F1REBALL-X · SaudiDos · Mansour · SiSTR0 / GoldHEN</small>
+ </footer>
+</div>
+<div id="wrap" style="display:none"><div id="state"></div><div id="out"></div></div>
+<div id="ramBox" style="display:none"></div><div id="spin"></div>
+<script>
+(function(){
+  var PAYLOAD = 'GoldHEN v2.4b19';
+  var CHAIN = 'Afterglow';
+  function isFw1404() {
+    var ua = navigator.userAgent || '';
+    var m = /PlayStation\s+4[\/ ](\d+)\.(\d+)/i.exec(ua);
+    if (!m) return false;
+    var minor = parseInt(m[2], 16).toString(16);
+    if (minor.length < 2) minor = '0' + minor;
+    return (m[1] + '.' + minor) === '14.04';
+  }
+  function isFw1405() {
+    var ua = navigator.userAgent || '';
+    var m = /PlayStation\s+4[\/ ](\d+)\.(\d+)/i.exec(ua);
+    if (!m) return false;
+    var minor = parseInt(m[2], 16).toString(16);
+    if (minor.length < 2) minor = '0' + minor;
+    return (m[1] + '.' + minor) === '14.05';
+  }
+  function alreadyDone() {
+    try { return sessionStorage.getItem('fb_jb_done') === '1'; } catch (e) { return false; }
+  }
+  var b = document.getElementById('run');
+  var elapsedMsgEl = document.getElementById('elapsedMsg');
+  var msgEl = document.getElementById('msg');
+  var successMsgEl = document.getElementById('successMsg');
+  var failMsgEl = document.getElementById('failMsg');
+  var statusEl = document.getElementById('status');
+  var splash = document.getElementById('splash');
+  var loader = document.getElementById('loader');
+  if (!b) return;
+
+  var KEY = 'fb-started';
+  var COUNT = 'fb-auto-n';
+  var AUTOKEY = 'ps4jb-autostart';
+  var MODELKEY = 'ps4jb-model';
+  var IPKEY = 'ps4jb-ip';
+  try { localStorage.removeItem(AUTOKEY); } catch (e) {}
+  function autoEnabled() { return false; }
+  var LIMIT = 10;
+  var starting = false;
+  var elapsedTimer = 0;
+  var elapsedStart = 0;
+
+  var elapsedFrozen = false;
+  var elapsedFinalMs = 0;
+  var HISTORY_KEY = 'ps4jb-run-history';
+  function formatElapsed(ms) {
+    var sec = Math.floor(Math.max(0, +ms) / 1000);
+    return sec + 's';
+  }
+  function formatLocalDateTime(ms) {
+    var d = new Date(typeof ms === 'number' ? ms : Date.now());
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return p(d.getMonth() + 1) + '-' + p(d.getDate())
+      + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function paintElapsed(str) {
+    if (elapsedMsgEl) elapsedMsgEl.textContent = str || '';
+  }
+  function startElapsed() {
+    if (elapsedFrozen) return;
+    if (elapsedStart && elapsedTimer) return;
+    elapsedFrozen = false;
+    elapsedFinalMs = 0;
+    elapsedStart = Date.now();
+    if (elapsedTimer) { clearInterval(elapsedTimer); elapsedTimer = 0; }
+    if (isFw1405()) {
+      clearAuto();
+      try { sessionStorage.removeItem('x1408s_try'); } catch (e1405) {}
+      try { sessionStorage.setItem('fb_1405_run_once', '1'); } catch (eR) {}
+      location.replace('1405/index.html');
+      return;
+    }
+    if (isFw1404()) {
+      paintElapsed('');
+      return;
+    }
+    paintElapsed(formatElapsed(0));
+    elapsedTimer = setInterval(function () {
+      if (!elapsedStart || elapsedFrozen) return;
+      paintElapsed(formatElapsed(Date.now() - elapsedStart));
+    }, 1000);
+  }
+  function freezeElapsed() {
+    if (elapsedFrozen) return;
+    if (!elapsedStart) return;
+    elapsedFrozen = true;
+    if (elapsedTimer) { clearInterval(elapsedTimer); elapsedTimer = 0; }
+    elapsedFinalMs = Math.max(0, Date.now() - elapsedStart);
+    paintElapsed(formatElapsed(elapsedFinalMs));
+  }
+  function stopElapsed() {
+    if (elapsedFrozen) {
+      paintElapsed(formatElapsed(elapsedFinalMs || 0));
+      return;
+    }
+    if (elapsedTimer) { clearInterval(elapsedTimer); elapsedTimer = 0; }
+    if (elapsedStart) paintElapsed(formatElapsed(Date.now() - elapsedStart));
+  }
+
+  function setRunStep(step) {
+    try {
+      var box = document.getElementById('runSteps');
+      if (!box) return;
+      var spans = box.getElementsByTagName('span');
+      for (var i = 0; i < spans.length; i++) {
+        var n = parseInt(spans[i].getAttribute('data-step'), 10);
+        if (n < step) spans[i].className = 'rstep done';
+        else if (n === step) spans[i].className = (step === 3) ? 'rstep done' : 'rstep active';
+        else spans[i].className = 'rstep';
+      }
+    } catch (e) {}
+  }
+  window.__fbSetStep = setRunStep;
+
+  window.__fbStartElapsed = function () {
+    try {
+      elapsedFrozen = false;
+      elapsedFinalMs = 0;
+      elapsedStart = 0;
+      if (elapsedTimer) { clearInterval(elapsedTimer); elapsedTimer = 0; }
+      startElapsed();
+      if (statusEl) statusEl.textContent = 'Please wait...';
+      setRunStep(2);
+    } catch (e) {}
+  };
+
+  function loadHistory() {
+    try {
+      var raw = localStorage.getItem(HISTORY_KEY) || '[]';
+      var arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function saveHistoryEntry(entry) {
+    var arr = loadHistory();
+    if (entry && !entry.ts) entry.ts = Date.now();
+    arr.unshift(entry);
+    if (arr.length > 12) arr = arr.slice(0, 12);
+    try { localStorage.setItem(HISTORY_KEY, JSON.stringify(arr)); } catch (e) {}
+    renderHistory();
+  }
+  function recordRun(result) {
+    var ms = elapsedFinalMs || (elapsedStart ? (Date.now() - elapsedStart) : 0);
+    var fw = '-';
+    try {
+      var el = document.getElementById('hiFw');
+      if (el && el.textContent) fw = el.textContent;
+    } catch (e) {}
+    saveHistoryEntry({
+      ts: Date.now(),
+      chain: CHAIN || 'Afterglow',
+      fw: fw,
+      result: result,
+      ms: ms,
+      duration: formatElapsed(ms)
+    });
+  }
+  function renderHistory() {
+    var list = document.getElementById('historyList');
+    var empty = document.getElementById('historyEmpty');
+    if (!list) return;
+    var arr = loadHistory();
+    list.innerHTML = '';
+    if (!arr.length) {
+      if (empty) empty.hidden = false;
+      return;
+    }
+    if (empty) empty.hidden = true;
+    for (var i = 0; i < Math.min(arr.length, 6); i++) {
+      var e = arr[i];
+      var row = document.createElement('div');
+      row.className = 'hrow';
+      var left = document.createElement('span');
+      left.className = 'hmeta';
+      if (e.ts) {
+        var ds = document.createElement('span');
+        ds.className = 'hdate';
+        ds.textContent = formatLocalDateTime(e.ts);
+        left.appendChild(ds);
+      }
+      var right = document.createElement('span');
+      var cls = e.result === 'ok' ? 'ok' : 'fail';
+      right.className = cls + ' hdur';
+      var dur = e.duration || (e.ms != null ? formatElapsed(e.ms) : '');
+      right.textContent = (e.result === 'ok' ? 'OK' : 'FAIL') + (dur ? ('  ' + dur) : '');
+      row.appendChild(left);
+      row.appendChild(right);
+      list.appendChild(row);
+    }
+  }
+  window.__fbRecordRun = recordRun;
+
+  function clearHistory() {
+    try { localStorage.setItem(HISTORY_KEY, '[]'); } catch (e) {}
+    renderHistory();
+  }
+  (function bindHistoryClear() {
+    var btn = document.getElementById('historyClear');
+    if (!btn) return;
+    function go() { if (!window.confirm || window.confirm('Clear run history?')) clearHistory(); }
+    btn.onclick = go;
+    btn.onkeydown = function (e) {
+      var k = e.keyCode || e.which;
+      if (k === 13 || k === 32) { go(); if (e.preventDefault) e.preventDefault(); }
+    };
+  })();
+
+  function setText(id, v) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = v || '-';
+  }
+
+  function cookieGet(name) {
+    try {
+      var parts = String(document.cookie || '').split(';');
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts[i].replace(/^\s+/, '');
+        if (p.indexOf(name + '=') === 0) return decodeURIComponent(p.slice(name.length + 1));
+      }
+    } catch (e) {}
+    return '';
+  }
+  function cookieSet(name, val) {
+    var s = name + '=' + encodeURIComponent(val) + '; path=/; max-age=31536000';
+    try { if (location.protocol === 'https:') s += '; Secure'; } catch (e) {}
+    try { document.cookie = s; } catch (e2) {}
+  }
+  function qsGet(name) {
+    try {
+      var q = location.search || '';
+      if (q.charAt(0) === '?') q = q.slice(1);
+      if (!q) return '';
+      var parts = q.split('&');
+      for (var i = 0; i < parts.length; i++) {
+        var kv = parts[i].split('=');
+        var k = kv[0] || '';
+        try { k = decodeURIComponent(k); } catch (e0) {}
+        if (k === name) {
+          var v = kv.length > 1 ? kv.slice(1).join('=') : '';
+          try { return decodeURIComponent(v); } catch (e1) { return v; }
+        }
+      }
+    } catch (e) {}
+    return '';
+  }
+  function qsSet(model, ip) {
+    try {
+      var q = location.search || '';
+      if (q.charAt(0) === '?') q = q.slice(1);
+      var map = {};
+      if (q) {
+        var parts = q.split('&');
+        for (var i = 0; i < parts.length; i++) {
+          if (!parts[i]) continue;
+          var kv = parts[i].split('=');
+          var k = kv[0] || '';
+          try { k = decodeURIComponent(k); } catch (e0) {}
+          var v = kv.length > 1 ? kv.slice(1).join('=') : '';
+          try { v = decodeURIComponent(v); } catch (e1) {}
+          map[k] = v;
+        }
+      }
+      if (model) map.m = model; else if (model === '') delete map.m;
+      if (ip) map.ip = ip; else if (ip === '') delete map.ip;
+      var out = [];
+      for (var k2 in map) {
+        if (!Object.prototype.hasOwnProperty.call(map, k2)) continue;
+        out.push(encodeURIComponent(k2) + '=' + encodeURIComponent(map[k2]));
+      }
+      var search = out.length ? ('?' + out.join('&')) : '';
+      history.replaceState(null, '', location.pathname + search + (location.hash || ''));
+    } catch (e) {}
+  }
+  var IDB_NAME = 'ps4jb';
+  var IDB_STORE = 'kv';
+  function idbOpen(cb) {
+    try {
+      if (isFw1404() || !window.indexedDB) { cb(null); return; }
+      var req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = function (e) {
+        var db = e.target.result;
+        if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+      };
+      req.onsuccess = function (e) { cb(e.target.result); };
+      req.onerror = function () { cb(null); };
+    } catch (e) { cb(null); }
+  }
+  function idbSet(key, val) {
+    idbOpen(function (db) {
+      if (!db) return;
+      try {
+        var tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put(String(val || ''), key);
+      } catch (e) {}
+    });
+  }
+  function idbGet(key, cb) {
+    idbOpen(function (db) {
+      if (!db) { cb(''); return; }
+      try {
+        var tx = db.transaction(IDB_STORE, 'readonly');
+        var r = tx.objectStore(IDB_STORE).get(key);
+        r.onsuccess = function () { cb(r.result ? String(r.result) : ''); };
+        r.onerror = function () { cb(''); };
+      } catch (e) { cb(''); }
+    });
+  }
+  function normalizeModel(v) {
+    if (!v) return '';
+    v = String(v);
+    try { v = decodeURIComponent(v); } catch (e) {}
+    v = v.replace(/\s+/g, ' ').trim();
+    if (v === 'Fat' || v === 'Slim' || v === 'Pro') return v;
+    var pipe = /^(CUH-[A-Z0-9]+)\|(Fat|Slim|Pro)$/i.exec(v);
+    if (pipe) return pipe[1].toUpperCase() + '|' + pipe[2];
+    var spaced = /^(CUH-[A-Z0-9]+)\s*[--\-]?\s*(Fat|Slim|Pro)$/i.exec(v);
+    if (spaced) return spaced[1].toUpperCase() + '|' + spaced[2];
+    var only = /(CUH-?[A-Z0-9]+)/i.exec(v);
+    if (only) {
+      var code = only[1].toUpperCase().replace(/^CUH(?!-)/, 'CUH-');
+      var k = (typeof kindFromCuh === 'function') ? kindFromCuh(code) : '';
+      return k ? (code + '|' + k) : code;
+    }
+    return '';
+  }
+  function kindFromCuh(code) {
+    var m = /CUH-?(\d{2})/i.exec(String(code || ''));
+    if (!m) return '';
+    var n = parseInt(m[1], 10);
+    if (n >= 70) return 'Pro';
+    if (n >= 20) return 'Slim';
+    if (n >= 10) return 'Fat';
+    return '';
+  }
+  function displayModel(v) {
+    if (!v) return '';
+    if (v === 'Fat' || v === 'Slim' || v === 'Pro') return v;
+    var pipe = /^(CUH-[A-Z0-9]+)\|(Fat|Slim|Pro)$/i.exec(v);
+    if (pipe) return pipe[1].toUpperCase() + ' - ' + pipe[2];
+    var spaced = /^(CUH-[A-Z0-9]+)\s+(Fat|Slim|Pro)$/i.exec(v);
+    if (spaced) return spaced[1].toUpperCase() + ' - ' + spaced[2];
+    var only = /^(CUH-[A-Z0-9]+)$/i.exec(v);
+    if (only) {
+      var code = only[1].toUpperCase();
+      var k = kindFromCuh(code);
+      return k ? (code + ' - ' + k) : code;
+    }
+    return String(v);
+  }
+  function cachedModel() {
+    try {
+      var v = normalizeModel(localStorage.getItem(MODELKEY) || '');
+      if (v) return v;
+    } catch (e) {}
+    return normalizeModel(cookieGet(MODELKEY));
+  }
+  function syncPersistUrl() {
+    var m = cachedModel() || '';
+    var ip = '';
+    try { ip = window.__fbIp || localStorage.getItem(IPKEY) || ''; } catch (e) { ip = window.__fbIp || ''; }
+    if (!ip) ip = cookieGet(IPKEY) || '';
+    qsSet(m || null, ip || null);
+  }
+  function saveModel(kind) {
+    var v = normalizeModel(kind);
+    if (!v) return;
+    try { localStorage.setItem(MODELKEY, v); } catch (e) {}
+    cookieSet(MODELKEY, v);
+    idbSet(MODELKEY, v);
+    syncPersistUrl();
+    detectInfo();
+  }
+  function saveIp(ip) {
+    if (!ip || ip === '-' || ip === '0.0.0.0' || String(ip).indexOf('127.') === 0) return;
+    try { localStorage.setItem(IPKEY, ip); } catch (e) {}
+    cookieSet(IPKEY, ip);
+    idbSet(IPKEY, ip);
+    window.__fbIp = ip;
+    syncPersistUrl();
+    detectInfo();
+  }
+  window.__fbSaveModel = saveModel;
+  window.__fbSaveIp = saveIp;
+  (function loadPersisted() {
+    var m = cachedModel();
+    var ip = '';
+    try { ip = localStorage.getItem(IPKEY) || ''; } catch (e) {}
+    if (!ip) ip = cookieGet(IPKEY) || '';
+    if (!m) {
+      var um = normalizeModel(qsGet('m'));
+      if (um) {
+        try { localStorage.setItem(MODELKEY, um); } catch (e1) {}
+        cookieSet(MODELKEY, um);
+        idbSet(MODELKEY, um);
+        m = um;
+      }
+    }
+    if (!ip) {
+      var uip = qsGet('ip');
+      if (uip && uip !== '0.0.0.0' && String(uip).indexOf('127.') !== 0) {
+        try { localStorage.setItem(IPKEY, uip); } catch (e2) {}
+        cookieSet(IPKEY, uip);
+        idbSet(IPKEY, uip);
+        ip = uip;
+      }
+    }
+    if (ip) window.__fbIp = ip;
+    if (!m) {
+      idbGet(MODELKEY, function (vm) {
+        vm = normalizeModel(vm);
+        if (!vm || cachedModel()) return;
+        try { localStorage.setItem(MODELKEY, vm); } catch (e3) {}
+        cookieSet(MODELKEY, vm);
+        detectInfo();
+      });
+    }
+    if (!ip) {
+      idbGet(IPKEY, function (vi) {
+        if (!vi || window.__fbIp) return;
+        if (vi === '0.0.0.0' || String(vi).indexOf('127.') === 0) return;
+        try { localStorage.setItem(IPKEY, vi); } catch (e4) {}
+        cookieSet(IPKEY, vi);
+        window.__fbIp = vi;
+        detectInfo();
+      });
+    }
+  })();
+
+  function detectInfo() {
+    var ua = navigator.userAgent || '';
+    var fw = '-';
+    var model = '-';
+    var m = /PlayStation\s*4[\/\s]+(\d+\.\d+)/i.exec(ua);
+    if (m) { fw = m[1]; model = 'PlayStation 4'; }
+    else if (/PlayStation\s*4/i.test(ua)) { model = 'PlayStation 4'; }
+    else if (/PlayStation\s*5/i.test(ua)) {
+      model = 'PlayStation 5';
+      var m5 = /PlayStation\s*5[\/\s]+(\d+\.\d+)/i.exec(ua);
+      if (m5) fw = m5[1];
+    }
+    var kind = cachedModel();
+    if (kind) model = displayModel(kind) || kind;
+    else if (!model || model === '-') model = 'PlayStation 4';
+    CHAIN = isFw1405() ? 'FontFace' : (isFw1404() ? 'AF_UNIX' : 'Afterglow');
+    setText('hiModel', model);
+    setText('hiFw', fw);
+    setText('hiChain', CHAIN);
+    setText('ldModel', model);
+    setText('ldFw', fw);
+    setText('ldChain', CHAIN);
+    if (fw && fw !== '-') {
+      setText('appVer', 'AJ-14.4');
+      var ht = document.querySelector('.home-title');
+      if (ht) ht.textContent = 'AJ-14.4 · PS4 ' + fw;
+      var tm = document.getElementById('titleMsg');
+      if (tm) tm.textContent = 'AJ-14.4 · PS4 ' + fw;
+      var ph = document.getElementById('payloadHint');
+      if (ph) ph.textContent = 'GoldHEN for FW ' + fw;
+    }
+  }
+  detectInfo();
+
+  renderHistory();
+
+  (function detectIp() {
+    if (isFw1404() || isFw1405()) return;
+    var RTC = window.RTCPeerConnection || window.webkitRTCPeerConnection;
+    if (!RTC) return;
+    var pc;
+    try {
+      pc = new RTC({ iceServers: [] });
+    } catch (e) { return; }
+    function take(c) {
+      if (!c) return;
+      var m = /([0-9]{1,3}(?:\.[0-9]{1,3}){3})/.exec(c);
+      if (!m) return;
+      var ip = m[1];
+      if (ip === '0.0.0.0' || ip.indexOf('127.') === 0) return;
+      window.__fbIp = ip;
+      detectInfo();
+    }
+    try {
+      pc.createDataChannel('x');
+      pc.onicecandidate = function (ev) {
+        if (ev && ev.candidate && ev.candidate.candidate) take(ev.candidate.candidate);
+      };
+      pc.createOffer().then(function (o) { return pc.setLocalDescription(o); }).catch(function () {});
+      setTimeout(function () {
+        try {
+          var s = pc.localDescription && pc.localDescription.sdp;
+          if (s) {
+            var lines = s.split('\n');
+            for (var i = 0; i < lines.length; i++) {
+              if (lines[i].indexOf('c=IN IP4 ') === 0) take(lines[i]);
+            }
+          }
+        } catch (e2) {}
+        try { pc.close(); } catch (e3) {}
+      }, 800);
+    } catch (e4) {
+      try { pc.close(); } catch (e5) {}
+    }
+  })();
+
+  function showLoader() {
+    if (splash) { splash.hidden = true; splash.setAttribute('aria-hidden', 'true'); }
+    if (loader) { loader.hidden = false; }
+  }
+
+  function setPayloadTag(tag, cls) {
+    var el = document.getElementById('plGoldhenTag');
+    var chip = document.getElementById('plGoldhen');
+    if (el) el.textContent = tag;
+    if (chip) chip.className = 'hi-chip' + (cls ? (' ' + cls) : ' off');
+  }
+  window.__fbSetPayload = function (ok) {
+    if (ok) setPayloadTag('LOADED', 'on');
+    else setPayloadTag('FAIL', 'off');
+  };
+
+  function clearAuto() {
+    try { sessionStorage.removeItem(KEY); } catch (e) {}
+    try { sessionStorage.removeItem(COUNT); } catch (e) {}
+  }
+  function markStarted() {
+    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+  }
+  function wasStarted() {
+    try { return sessionStorage.getItem(KEY) === '1'; } catch (e) { return false; }
+  }
+  function autoCount() {
+    try { return parseInt(sessionStorage.getItem(COUNT) || '0', 10) || 0; } catch (e) { return 0; }
+  }
+  function bumpAuto() {
+    var n = autoCount() + 1;
+    try { sessionStorage.setItem(COUNT, String(n)); } catch (e) {}
+    return n;
+  }
+  function applyRetryStyle() {
+    if (!wasStarted()) return;
+    b.textContent = 'إعادة المحاولة';
+    b.className = 'retry';
+    var sub = document.getElementById('sub');
+    if (sub) sub.textContent = 'اضغط لإعادة المحاولة عند الجاهزية';
+    detectInfo();
+  }
+  window.__fbShowRetry = function () { applyRetryStyle(); };
+
+  function startOnce() {
+    if (!isFw1404()) {
+      if (statusEl) statusEl.textContent = 'هذه الصفحة مخصصة للبرنامج 14.04 فقط';
+      var unsupportedSub = document.getElementById('sub');
+      if (unsupportedSub) unsupportedSub.textContent = 'افتح AJ-14.4 من جهاز PS4 بنظام 14.04';
+      return;
+    }
+    if (starting || b.disabled || alreadyDone()) return;
+    if (document.body.className.indexOf('done') >= 0) return;
+    starting = true;
+    b.disabled = true;
+    document.body.className = 'running';
+    showLoader();
+    setPayloadTag('WAIT', 'off');
+    if (elapsedMsgEl) elapsedMsgEl.textContent = '';
+    if (statusEl) statusEl.textContent = 'جارٍ تجهيز بيئة التشغيل...';
+    setRunStep(1);
+    /* Timer starts only when the real jailbreak chain begins (__fbStartElapsed). */
+    detectInfo();
+    if (isFw1404()) {
+      window.selectedPayload = 'goldhen';
+      window.__fbRunning1404 = true;
+      window.__fbFail1404Once = 0;
+      try {
+        var rawQuery = location.search || location.hash.slice(1);
+        var origParams = new URLSearchParams(rawQuery);
+        origParams.delete('webhook');
+        origParams.delete('webhook_ck');
+        var origQs = origParams.toString();
+        var origUrl = location.pathname + (origQs ? ((location.search ? '?' : '#') + origQs) : '');
+        var q1404 = new URLSearchParams(rawQuery);
+        q1404.delete('webhook');
+        q1404.delete('webhook_ck');
+        q1404.set('payload', 'goldhen');
+        if (!q1404.has('h1')) q1404.set('h1', '1');
+        if (!q1404.has('repl')) q1404.set('repl', '1');
+        if (!q1404.has('verbose')) q1404.set('verbose', '0');
+        if (!q1404.has('slots')) q1404.set('slots', '5000000');
+        if (!q1404.has('primattempts')) q1404.set('primattempts', '3');
+        var qs1404 = q1404.toString();
+        window.__gr1404Query = qs1404;
+        try {
+          history.replaceState(null, '', location.pathname + (location.search ? '?' : '#') + qs1404);
+        } catch (eR1) {
+          window.__gr1404ReplaceErr = String((eR1 && eR1.message) || eR1);
+        }
+        if (location.search.indexOf('slots=') < 0 && location.hash.indexOf('slots=') < 0) {
+          try { location.hash = qs1404; } catch (eR2) {}
+        }
+        window.__cleanBar = function () {
+          try { history.replaceState(null, '', origUrl); } catch (eR3) {}
+        };
+      } catch (eQ) {}
+      try { if (typeof window.__fbStartElapsed === 'function') window.__fbStartElapsed(); } catch (eE) {}
+      var s14 = document.createElement('script');
+      s14.type = 'module';
+      s14.src = './js/jb.js';
+      s14.onerror = function () {
+        starting = false;
+        window.__fbRunning1404 = false;
+        freezeElapsed();
+        try { recordRun('fail'); } catch (eR) {}
+        stopElapsed();
+        document.body.className = 'fail';
+        showLoader();
+        setPayloadTag('FAIL', 'off');
+        if (msgEl) { msgEl.textContent = 'FAILED'; msgEl.className = 'bad'; }
+        if (failMsgEl) failMsgEl.style.display = 'block';
+        clearAuto();
+        detectInfo();
+      };
+      document.body.appendChild(s14);
+      return;
+    }
+    var s = document.createElement('script');
+    s.src = 'src/main.js?v=ghb19';
+    s.onload = function () {
+      try { if (typeof window.__wobStart === 'function') window.__wobStart(); } catch (e) {}
+    };
+    s.onerror = function () {
+      starting = false;
+      freezeElapsed();
+      try { recordRun('fail'); } catch (eR) {}
+      stopElapsed();
+      document.body.className = 'fail';
+      showLoader();
+      setPayloadTag('FAIL', 'off');
+      if (msgEl) { msgEl.textContent = 'FAILED'; msgEl.className = 'bad'; }
+      if (failMsgEl) failMsgEl.style.display = 'block';
+      clearAuto();
+      detectInfo();
+    };
+    document.body.appendChild(s);
+  }
+
+  b.onclick = function () {
+    try { if (sessionStorage.getItem('fb_jb_done') === '1') { var s=document.getElementById('sub'); if (s) s.textContent='تم تفعيل GoldHEN في هذه الجلسة. أغلق المتصفح قبل إعادة المحاولة.'; return; } } catch (e) {}
+
+    if (b.disabled) return;
+    try { sessionStorage.setItem(COUNT, '0'); } catch (e) {}
+    markStarted();
+    startOnce();
+  };
+
+  window.__fbOnSoftFail = function () {
+    if (!wasStarted()) return;
+    if (document.body.className.indexOf('done') >= 0) { clearAuto(); return; }
+    freezeElapsed();
+    stopElapsed();
+    setPayloadTag('WAIT', 'off');
+    applyRetryStyle();
+    var n = bumpAuto();
+    if (n > LIMIT) {
+      try { recordRun('fail'); } catch (eR) {}
+      starting = false;
+      try {
+        var bb = document.getElementById('run');
+        if (bb) { bb.disabled = false; applyRetryStyle(); }
+      } catch (e) {}
+      return;
+    }
+    /* Only log the final give-up - intermediate auto-retries clutter Recent. */
+    if (statusEl) statusEl.textContent = 'إعادة المحاولة (' + n + '/' + LIMIT + ')...';
+    /* Same short gap as origin/master (repo almost lands first try). */
+    setTimeout(function () {
+      try { location.reload(); } catch (e) {}
+    }, 100);
+  };
+
+  window.__fbOnDone = function () {
+    try { setRunStep(3); } catch (eSt) {}
+    if (window.__fbDoneOnce) return;
+    window.__fbDoneOnce = 1;
+    if (isFw1404()) {
+      try { if (bodyObs) bodyObs.disconnect(); } catch (eO) {}
+    }
+    try { sessionStorage.setItem('fb_jb_done', '1'); } catch (eS) {}
+    clearAuto();
+    freezeElapsed();
+    try { recordRun('ok'); } catch (eR) {}
+    stopElapsed();
+    try { if (typeof window.__fbSetPayload === 'function') window.__fbSetPayload(true); } catch (e) {}
+    /* Stay on the loader card showing the ٣. اكتمل state and elapsed time. */
+    try { document.body.className = 'done'; } catch (eB) {}
+    try { showLoader(); } catch (eL) {}
+    try { detectInfo(); } catch (eI) {}
+    try { setTimeout(function () { try { window.close(); } catch (closeErr) {} }, 1200); } catch (closeTimerErr) {}
+  };
+  var hide = function () {
+    var w = document.getElementById('wrap');
+    var o = document.getElementById('out');
+    var r = document.getElementById('ramBox');
+    if (w) { w.style.display = 'none'; w.hidden = true; }
+    if (o) { o.style.display = 'none'; }
+    if (r) { r.style.display = 'none'; }
+    if (document.body.className.indexOf('log') >= 0) {
+      document.body.className = document.body.className.replace(/\blog\b/g, '').replace(/^\s+|\s+$/g, '');
+      if (document.body.className.indexOf('done') < 0 && document.body.className.indexOf('fail') < 0) {
+        document.body.className = (document.body.className + ' running').replace(/^\s+/, '');
+      }
+    }
+    if (window.__fbRunning1404) {
+      var cls = ' ' + String(document.body.className || '') + ' ';
+      if (cls.indexOf(' done ') >= 0 && !window.__fbDoneOnce) {
+        window.__fbRunning1404 = false;
+        try { if (typeof window.__fbOnDone === 'function') window.__fbOnDone(); } catch (eD) {}
+      } else if (cls.indexOf(' fail ') >= 0 && !window.__fbFail1404Once) {
+        window.__fbFail1404Once = 1;
+        window.__fbRunning1404 = false;
+        starting = false;
+        freezeElapsed();
+        try { recordRun('fail'); } catch (eF) {}
+        stopElapsed();
+        showLoader();
+        setPayloadTag('FAIL', 'off');
+        if (msgEl) { msgEl.textContent = 'FAILED'; msgEl.className = 'bad'; }
+        if (failMsgEl) failMsgEl.style.display = 'block';
+        clearAuto();
+        detectInfo();
+      }
+    }
+  };
+  hide();
+  var bodyObs = null;
+  if (typeof MutationObserver !== 'undefined') {
+    bodyObs = new MutationObserver(hide);
+    bodyObs.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  /* AppCache offline handler */
+  (function bindAppCache() {
+    var ac = window.applicationCache;
+    if (!ac) return;
+    function setSub(t) {
+      if (starting || alreadyDone()) return;
+      var el = document.getElementById('sub');
+      if (el) el.textContent = t;
+    }
+    ac.addEventListener('downloading', function () { setSub('Caching offline files...'); }, false);
+    ac.addEventListener('progress', function (e) {
+      if (e && e.total) setSub('Caching ' + Math.round(e.loaded / e.total * 100) + '%...');
+    }, false);
+    ac.addEventListener('cached', function () { setSub('Cached offline - Press Start when ready'); }, false);
+    ac.addEventListener('noupdate', function () { setSub('Offline cache ready - Press Start'); }, false);
+    ac.addEventListener('updateready', function () {
+      try { ac.swapCache(); } catch (e) {}
+      setSub('Cache updated - Reloading...');
+      setTimeout(function () { window.location.reload(); }, 500);
+    }, false);
+  })();
+
+  if (alreadyDone()) {
+    b.disabled = true;
+    var subDone = document.getElementById('sub');
+    if (subDone) subDone.textContent = 'تم تفعيل GoldHEN في هذه الجلسة.';
+  } else if (wasStarted() && document.body.className.indexOf('done') < 0) {
+    applyRetryStyle();
+    setTimeout(function () { startOnce(); }, 250);
+  } else {
+    var ajAutoScheduled = false;
+    function ajScheduleAutoStart() {
+      if (ajAutoScheduled || alreadyDone() || wasStarted() || starting || !isFw1404()) return;
+      ajAutoScheduled = true;
+      var remaining = 3;
+      var sub = document.getElementById('sub');
+      function paint() {
+        if (sub) sub.textContent = remaining > 0
+          ? 'يبدأ GoldHEN تلقائياً خلال ' + remaining + ' ثوانٍ'
+          : 'بدء تشغيل GoldHEN...';
+      }
+      paint();
+      var countdownTimer = setInterval(function () {
+        remaining -= 1;
+        paint();
+        if (remaining <= 0) {
+          clearInterval(countdownTimer);
+          if (!alreadyDone() && !wasStarted() && !starting) startOnce();
+        }
+      }, 1000);
+    }
+    var ajCache = null;
+    try { ajCache = window.applicationCache || null; } catch (e) {}
+    if (!ajCache || !document.documentElement.hasAttribute('manifest')
+        || ajCache.status === ajCache.IDLE
+        || ajCache.status === ajCache.UNCACHED) {
+      ajScheduleAutoStart();
+    } else if (ajCache.status !== ajCache.UPDATEREADY) {
+      ['cached','noupdate','error','obsolete'].forEach(function (eventName) {
+        try { ajCache.addEventListener(eventName, ajScheduleAutoStart, false); } catch (e) {}
+      });
+    }
+  }
+})();
+</script>
+
+
+</body>
+</html>

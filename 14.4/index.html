@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b14">
+<title>AJ-14.4 | منصة PlayStation</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+body{min-height:100vh;background:#080b14;color:#eef2ff;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.17;background:linear-gradient(rgba(139,157,203,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(139,157,203,.12) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
+.app{position:relative;z-index:1;max-width:1500px;min-height:100vh;margin:auto;padding:0 42px;display:flex;flex-direction:column}
+header{height:84px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(172,190,235,.16)}
+.brand{display:flex;align-items:center;gap:13px}
+.brand-mark{width:42px;height:42px;border:1px solid rgba(141,157,255,.65);display:grid;place-items:center;color:#f5f6ff;font-weight:900;font-size:16px;letter-spacing:-2px;background:linear-gradient(145deg,rgba(141,157,255,.2),rgba(112,224,232,.04))}
+.brand-copy strong{display:block;font-size:14px;letter-spacing:.19em;direction:ltr;text-align:right}
+.brand-copy small{display:block;margin-top:3px;color:#8995b2;font-size:9px;letter-spacing:.22em;direction:ltr}
+.header-meta{display:flex;gap:16px;align-items:center;color:#8491b1;font-size:9px;letter-spacing:.14em}
+.edition{padding:8px 11px;color:#dce2ff;border:1px solid rgba(141,157,255,.4);background:rgba(141,157,255,.08);font-size:10px;font-weight:900;direction:ltr}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:44px 0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(370px,.95fr);min-height:430px;background:linear-gradient(120deg,#151d32,#0c1222 70%);border:1px solid rgba(172,190,235,.16);overflow:hidden}
+.hero-copy{padding:45px 52px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.kicker{font-size:10px;color:#70e0e8;font-weight:900;letter-spacing:.2em;margin-bottom:24px}
+h1{font-size:clamp(64px,8vw,112px);line-height:.92;letter-spacing:-.09em;color:#f2f4ff;font-weight:900;direction:ltr;text-align:right}
+h1 span{color:#8d9dff}
+.rule{height:2px;width:112px;background:linear-gradient(90deg,#70e0e8,#8d9dff);margin:25px 0}
+h2{font-size:25px;color:#e4e9ff;margin-bottom:12px}
+.lead{max-width:500px;color:#98a5c4;font-size:13px;line-height:2}
+.hero-art{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at center,rgba(74,94,164,.2),transparent 62%),linear-gradient(150deg,#18223b,#0b1120);border-right:1px solid rgba(172,190,235,.12)}
+.hero-art:before{content:"";position:absolute;width:355px;height:355px;border:1px solid rgba(141,157,255,.2);border-radius:50%;box-shadow:0 0 0 26px rgba(141,157,255,.025),0 0 0 52px rgba(112,224,232,.018)}
+.hero-art:after{content:"";position:absolute;width:450px;height:115px;border:1px solid rgba(112,224,232,.15);border-radius:50%;transform:rotate(-24deg)}
+.ps4-visual{position:relative;z-index:2;width:min(86%,440px);height:auto;filter:drop-shadow(0 24px 34px rgba(0,0,0,.48))}
+.art-foot{position:absolute;bottom:22px;left:24px;right:24px;display:flex;justify-content:space-between;color:#7483a7;font-size:9px;letter-spacing:.16em;direction:ltr}
+.art-foot b{color:#70e0e8}
+.route-panel{display:grid;grid-template-columns:170px minmax(0,1fr) 180px;align-items:center;gap:18px;padding:18px 22px;background:#111827;border:1px solid rgba(172,190,235,.16);border-top:0}
+.panel-caption{font-size:9px;color:#7e8cab;font-weight:900;letter-spacing:.16em}
+#route-title{font-size:17px;color:#eff2ff;font-weight:900}
+#route-description{font-size:11px;color:#8795b5;line-height:1.7;margin-top:4px}
+#route-state{justify-self:end;font-size:9px;color:#70e0e8;font-weight:900;letter-spacing:.12em;direction:ltr}
+body.good #route-state{color:#9be6bf}
+body.old #route-state{color:#e7ca8b}
+body.bad #route-state{color:#ff9caa}
+.progress-rail{grid-column:1/-1;height:3px;background:rgba(255,255,255,.08);overflow:hidden}
+#route-progress{display:block;height:100%;width:0;background:linear-gradient(90deg,#70e0e8,#8d9dff);transition:width .3s}
+#route-note{grid-column:1/-1;color:#7180a1;font-size:9px;line-height:1.7}
+footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:18px 0 20px;color:#7785a4;font-size:10px}
+footer strong{color:#d7def7}
+footer .contact{direction:ltr;color:#aeb9dc;font-weight:900}
+footer small{font-size:8px;color:#687695}
+@media(max-width:850px){.app{padding:0 20px}.hero{grid-template-columns:1fr}.hero-art{min-height:280px;grid-row:1}.ps4-visual{width:min(68%,390px)}.hero-copy{padding:35px 30px}.route-panel{grid-template-columns:1fr 1fr;gap:11px}.panel-caption{grid-column:1/-1}#route-state{justify-self:start}.progress-rail,#route-note{grid-column:1/-1}footer{justify-content:center;text-align:center}}
+@media(max-width:520px){.app{padding:0 12px}header{height:68px}.brand-mark{width:36px;height:36px}.brand-copy strong{font-size:11px}.brand-copy small{font-size:7px}.header-meta span:first-child{display:none}.edition{font-size:9px;padding:7px 8px}.hero-art{min-height:225px}.hero-copy{padding:28px 20px}h1{font-size:76px}h2{font-size:21px}.route-panel{padding:15px 13px}}
+</style>
+</head>
+<body class="ready">
+<div class="app">
+<header>
+ <div class="brand"><div class="brand-mark">AJ</div><div class="brand-copy"><strong>AJ SYSTEMS</strong><small>PLAYSTATION WEB HOST</small></div></div>
+ <div class="header-meta"><span>FIRMWARE ROUTER / CORE 01</span><span class="edition">ULTIMATE / 14.4</span></div>
+</header>
+<main>
+ <section class="hero">
+  <div class="hero-copy">
+   <div class="kicker">مكتب أحمد جاسم للألعاب &nbsp; / &nbsp; PLAYSTATION 4</div>
+   <h1>AJ <span>14.4</span></h1>
+   <div class="rule"></div>
+   <h2>منصة تشغيل GoldHEN</h2>
+   <p class="lead">نقطة دخول موحدة لفحص إصدار جهاز PlayStation 4 وتوجيهه إلى مسار التشغيل المخصص. عند التعرف على النظام 14.04 يتم الانتقال إلى محرك AJ المستقل.</p>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+   <svg class="ps4-visual" viewBox="0 0 460 360" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+     <linearGradient id="front" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#465276"/><stop offset=".5" stop-color="#1c2742"/><stop offset="1" stop-color="#0b1120"/></linearGradient>
+     <linearGradient id="side" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#58688f"/><stop offset="1" stop-color="#202b47"/></linearGradient>
+     <linearGradient id="edge"><stop stop-color="#70e0e8"/><stop offset=".5" stop-color="#a2a9ff"/><stop offset="1" stop-color="#70e0e8"/></linearGradient>
+     <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <ellipse cx="228" cy="308" rx="176" ry="18" fill="#02050c" opacity=".65"/>
+    <path d="M80 112 L283 53 L389 102 L178 166 Z" fill="#596789" stroke="#8190b4" stroke-opacity=".5"/>
+    <path d="M80 112 L178 166 L178 250 L80 195 Z" fill="url(#side)" stroke="#65749a" stroke-opacity=".55"/>
+    <path d="M178 166 L389 102 L389 188 L178 250 Z" fill="url(#front)" stroke="#65749a" stroke-opacity=".5"/>
+    <path d="M91 203 L181 253 L181 282 L91 231 Z" fill="#293653" stroke="#647293" stroke-opacity=".5"/>
+    <path d="M181 253 L389 191 L389 218 L181 282 Z" fill="#0a1020" stroke="#53617f" stroke-opacity=".55"/>
+    <path d="M178 246 L383 185" stroke="url(#edge)" stroke-width="3" filter="url(#glow)"/>
+    <path d="M182 256 L382 197" stroke="#a8b3fa" stroke-opacity=".35" stroke-width="1"/>
+    <text x="268" y="150" fill="#c0cbed" font-size="17" font-family="Arial" font-weight="700" letter-spacing="4" transform="rotate(-17 268 150)">PLAYSTATION</text>
+    <text x="265" y="178" fill="#8493b6" font-size="10" font-family="Arial" letter-spacing="5" transform="rotate(-17 265 178)">AJ EDITION</text>
+   </svg>
+   <div class="art-foot"><b>AJ / CONSOLE PROFILE</b><span>14.04 · GOLDHEN</span></div>
+  </div>
+ </section>
+ <section class="route-panel" aria-live="polite">
+  <div class="panel-caption">فحص النظام والتوجيه</div>
+  <div><h2 id="route-title">بانتظار متصفح جهاز PS4</h2><p id="route-description">افتح الرابط من متصفح PlayStation 4 للتعرف على إصدار النظام.</p></div>
+  <div id="route-state">WAITING FOR PS4</div>
+  <div class="progress-rail"><span id="route-progress"></span></div>
+  <p id="route-note">المسارات المحددة: إصدارات AJ-14.2 المدعومة، و14.04 عبر المحرك المستقل. الإصدارات غير المدرجة لا يتم تشغيلها.</p>
+ </section>
+</main>
+<footer>
+ <div><strong>مكتب أحمد جاسم للألعاب</strong> · المقدادية / حي العصري</div>
+ <div class="contact">07711013600&nbsp; · &nbsp;07735884550</div>
+ <small>AJ-14.4 · SYSTEM ROUTER</small>
+</footer>
+</div>
+<script>
+(function(){
+ var title=document.getElementById('route-title'),description=document.getElementById('route-description'),state=document.getElementById('route-state'),progress=document.getElementById('route-progress'),note=document.getElementById('route-note');
+ function show(kind,a,b,c,d,n){document.body.className=kind;title.textContent=a;description.textContent=b;state.textContent=c;progress.style.width=d+'%';note.textContent=n;}
+ function getFirmware(){var ua=navigator.userAgent||'',m=/PlayStation\s*4[\/\s]+(\d+)\.(\d+)/i.exec(ua);if(!m)return null;var minor=parseInt(m[2],16).toString(16);if(minor.length<2)minor='0'+minor;return m[1]+'.'+minor;}
+ var fw=getFirmware(),previous=['11.00','11.50','12.00','12.02','12.50','12.52','13.00','13.02','13.04','13.50','13.52','14.00','14.02'];
+ if(!fw){show('bad','لم يتم التعرف على جهاز PS4','افتح الرابط من متصفح جهاز PlayStation 4 حتى يمكن قراءة إصدار النظام.','PS4 BROWSER REQUIRED',0,'هذه الصفحة مخصصة لمتصفح جهاز PS4.');return;}
+ if(fw==='14.04'){show('good','تم التعرف على النظام 14.04','يجري فتح محرك AJ-14.4 المستقل لتشغيل GoldHEN.','14.04 · ENGINE READY',80,'يتم الآن الانتقال إلى واجهة محرك 14.04.');setTimeout(function(){location.replace('1404/');},500);return;}
+ if(previous.indexOf(fw)!==-1){show('old','تم التعرف على النظام '+fw,'هذا الإصدار ضمن المسارات المحددة لمحرك AJ-14.2.','LEGACY ENGINE',80,'يتم تحويل الإصدارات السابقة إلى محرك AJ-14.2 دون تغيير ملفاته.');setTimeout(function(){location.replace('../14.2/');},500);return;}
+ show('bad','إصدار النظام غير مدرج','لم يتم إعداد مسار تشغيل موثق لهذا الإصدار، لذلك لن يتم تشغيل سلسلة غير مطابقة.','UNLISTED FIRMWARE',0,'لا يتم ادعاء دعم 14.01 أو 14.03 أو 14.05 دون اختبار موثق.');
+})();
+</script>
+</body>
+</html>
