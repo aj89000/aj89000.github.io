@@ -11,10 +11,11 @@ AJ-14.4 is an additive release under the original `aj89000/aj89000.github.io` re
 ## Routing
 - Firmware 14.04: opens the separate `1404/` runtime and GoldHEN v2.4b19.
 - Firmware 14.05: opens the separate `1405/` runtime with GoldHEN v2.4b19.3; the AJ router sets its one-time auto-start flag before navigation.
-- Firmware 11.50 and 11.52: forwards to the existing root Lapse host. The root host README documents these versions; 11.00 is deliberately not enabled because its support is described there as theoretical.
+- Firmware 11.50: forwards to the existing root Lapse host; its firmware-offset table is present in `ps4_offsets.js`.
+- Firmware 11.52 is not enabled: although the root README lists it, `ps4_offsets.js` has no 11.52 entry or alias, so the Lapse engine rejects it. 11.00 is also deliberately not enabled because its support is described as theoretical.
 - Firmware 12.00, 12.02, 12.50, 12.52, 13.00, 13.02, 13.04, 13.50, 13.52, 14.00 and 14.02: forwards to the existing `/14.2/` Afterglow host.
 - Firmware 14.04: opens `1404/`; firmware 14.05: opens `1405/`.
-- Other firmware, including 11.00, 14.01 and 14.03: rejected rather than sent to an unverified chain.
+- Other firmware, including 11.00, 11.52, 14.01 and 14.03: rejected rather than sent to an unverified chain.
 
 ## 14.04 runtime notes
 - The 14.04 engine is adapted from `X-F1REBALL-X/ps4-jb` (AGPL-3.0). Upstream source and license notices are retained in this folder.
