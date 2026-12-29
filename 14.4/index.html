@@ -37,7 +37,7 @@ body:after{
   background-size:68px 68px;
   mask-image:linear-gradient(to bottom,black,transparent 88%);
 }
-.page{position:relative;z-index:1;width:min(1500px,calc(100% - 104px));margin:auto}
+.page{position:relative;z-index:1;width:calc(100% - 104px);max-width:1500px;margin:auto}
 .topbar{height:92px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:15px}
 .brand-mark{
@@ -58,7 +58,7 @@ main{padding:48px 0 30px}
 .hero-copy{flex:1.05;min-width:0;position:relative;padding-right:4px}
 .eyebrow{display:flex;align-items:center;gap:12px;color:var(--cyan);font-size:10px;letter-spacing:.24em;font-weight:700}
 .eyebrow:before{content:"";display:block;width:34px;height:1px;background:var(--cyan);box-shadow:0 0 10px rgba(104,214,232,.5)}
-.hero h1{margin:22px 0 0;font-size:clamp(39px,5.2vw,72px);line-height:1.18;letter-spacing:-.035em;font-weight:800;max-width:720px}
+.hero h1{margin:22px 0 0;font-size:58px;font-size:clamp(39px,5.2vw,72px);line-height:1.18;letter-spacing:-.035em;font-weight:800;max-width:720px}
 .hero h1 span{display:block;color:#9aabba;font-weight:400;font-size:.78em;margin-top:4px}
 .hero h1 b{color:#fff;font-weight:800}
 .hero-desc{max-width:590px;margin:23px 0 0;color:#a8b4c1;font-size:16px;line-height:2}
@@ -73,7 +73,7 @@ main{padding:48px 0 30px}
 .orbit.one{width:370px;height:230px}
 .orbit.two{width:300px;height:365px;transform:rotate(58deg);border-color:rgba(140,166,195,.12)}
 .orbit.three{width:430px;height:150px;transform:rotate(15deg);border-style:dashed;border-color:rgba(104,214,232,.11)}
-.console-art{width:min(100%,520px);height:auto;overflow:visible;filter:drop-shadow(0 28px 34px rgba(0,0,0,.56))}
+.console-art{width:100%;max-width:520px;height:auto;overflow:visible;filter:drop-shadow(0 28px 34px rgba(0,0,0,.56))}
 .visual-index{position:absolute;left:2%;top:12%;color:rgba(183,194,207,.35);font:10px/1 Consolas,monospace;letter-spacing:.2em;writing-mode:vertical-rl}
 .visual-label{position:absolute;right:5%;bottom:15px;color:#8c9aaa;font-size:9px;letter-spacing:.22em;direction:ltr}
 .visual-label b{color:var(--cyan);font-weight:700}
@@ -117,7 +117,7 @@ body.bad .progress span{background:linear-gradient(90deg,#a85b65,var(--red))}
 .route-detail{margin-top:7px;color:#748394;font-size:10px;line-height:1.7}
 .route-foot{margin-top:14px;padding-top:11px;border-top:1px solid rgba(177,196,218,.09);display:flex;justify-content:space-between;align-items:center;color:#728293;font:8px/1 Consolas,monospace;letter-spacing:.12em;direction:ltr}
 .route-foot i{width:5px;height:5px;border-radius:50%;background:var(--cyan);box-shadow:0 0 7px rgba(104,214,232,.55)}
-.disclaimer{display:flex;align-items:center;gap:11px;margin:0 0 23px;padding:12px 15px;border-right:2px solid rgba(200,174,121,.58);background:rgba(200,174,121,.045);color:#9eaa b8;font-size:10px;line-height:1.8}
+.disclaimer{display:flex;align-items:center;gap:11px;margin:0 0 23px;padding:12px 15px;border-right:2px solid rgba(200,174,121,.58);background:rgba(200,174,121,.045);color:#9eaab8;font-size:10px;line-height:1.8}
 .disclaimer svg{width:15px;height:15px;flex:0 0 15px;color:var(--gold)}
 .footer{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0 24px;border-top:1px solid var(--line);color:#8190a0;font-size:10px}
 .footer-brand{display:flex;align-items:center;gap:11px;letter-spacing:.16em;direction:ltr}
@@ -149,7 +149,7 @@ body.bad .progress span{background:linear-gradient(90deg,#a85b65,var(--red))}
   main{padding-top:22px}
   .hero{display:flex;flex-direction:column-reverse;gap:4px;padding-bottom:24px;align-items:stretch}
   .visual{height:280px;min-width:0}
-  .console-art{width:min(82%,420px)}
+  .console-art{width:82%;max-width:420px}
   .orbit.one{width:260px;height:170px}
   .orbit.two{width:220px;height:270px}
   .orbit.three{width:300px;height:115px}
@@ -288,14 +288,14 @@ body.bad .progress span{background:linear-gradient(90deg,#a85b65,var(--red))}
         <div class="route-ver">11.50</div>
         <div class="route-engine">Lapse Engine</div>
         <div class="route-detail">مسار الجيل السابق عبر منصة المكتب الرئيسية.</div>
-        <div class="route-foot"><span>ROUTE READY</span><i></i></div>
+        <div class="route-foot"><span>ROUTE CONFIGURED</span><i></i></div>
       </article>
       <article class="route-item">
         <div class="route-no">02 / CORE</div>
         <div class="route-ver">12.00 — 14.02</div>
         <div class="route-engine">AJ-14.2 Engine</div>
         <div class="route-detail">توجيه إلى محرك Afterglow حسب إصدار النظام.</div>
-        <div class="route-foot"><span>ROUTE READY</span><i></i></div>
+        <div class="route-foot"><span>ROUTE CONFIGURED</span><i></i></div>
       </article>
       <article class="route-item">
         <div class="route-no">03 / ADVANCED</div>
