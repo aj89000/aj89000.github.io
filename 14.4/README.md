@@ -9,9 +9,8 @@ AJ-14.4 is an additive release under the original `aj89000/aj89000.github.io` re
 - Responsive layout for PS4 browser and desktop/mobile preview.
 
 ## Routing
-- Firmware 14.05: opens the separate `1405/` runtime with GoldHEN v2.4b19.3; the AJ router sets its one-time auto-start flag before navigation.
 - Firmware 14.04: opens the separate `1404/` runtime and GoldHEN v2.4b19.
-- Firmware 14.05: opens the separate `1405/` runtime and GoldHEN v2.4b19.3.
+- Firmware 14.05: opens the separate `1405/` runtime with GoldHEN v2.4b19.3; the AJ router sets its one-time auto-start flag before navigation.
 - Listed earlier firmware versions (11.00, 11.50, 12.00, 12.02, 12.50, 12.52, 13.00, 13.02, 13.04, 13.50, 13.52, 14.00, 14.02): forwards to the existing `/14.2/` host.
 - Other firmware: rejected rather than sent to an unverified chain.
 
