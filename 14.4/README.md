@@ -3,10 +3,10 @@
 AJ-14.4 is an additive release under the original `aj89000/aj89000.github.io` repository.
 
 ## Interface
-- A standalone Arabic RTL firmware router at `/14.4/`.
-- A separate AJ-14.4 execution interface for PS4 firmware 14.04.
-- The interface is independent of the AJ-14.2 stylesheet and UI.
-- Responsive layout for PS4 browser and desktop/mobile preview.
+- A completely rebuilt Arabic RTL AJ Console Lab interface at `/14.4/`, replacing the previous presentation rather than recoloring or reusing it.
+- A dedicated automatic firmware-status panel and a clear routing map for the office's configured firmware paths.
+- The presentation layer remains separate from the execution engines; the 14.2, 14.04 and 14.05 runtime files were not changed by this interface redesign.
+- Responsive layout for PS4 browser and desktop/mobile screens.
 
 ## Routing
 - Firmware 14.04: opens the separate `1404/` runtime and GoldHEN v2.4b19.
