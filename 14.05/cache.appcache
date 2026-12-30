@@ -1,0 +1,8 @@
+CACHE MANIFEST
+# AJ-14.05 offline shell rev-1 2026-12-30
+
+CACHE:
+index.html
+
+NETWORK:
+*
