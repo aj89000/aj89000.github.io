@@ -52,6 +52,19 @@ body{display:flex;align-items:center;justify-content:center}
 </main>
 <script>
 (function(){
+ var appCache=window.applicationCache;
+ if(!appCache||!appCache.addEventListener)return;
+ var reloaded=false;
+ function activateUpdate(){
+   if(reloaded)return;
+   reloaded=true;
+   try{appCache.swapCache();}catch(e){}
+   window.location.reload();
+ }
+ appCache.addEventListener("updateready",activateUpdate,false);
+ try{if(appCache.status===appCache.UPDATEREADY)activateUpdate();}catch(e){}
+})();
+(function(){
  var art=document.getElementById("art");
  var canvas=document.getElementById("canvas");
  function fitCanvas(){
