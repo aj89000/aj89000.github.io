@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="ar" dir="rtl" manifest="cache.appcache">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#030a18">
+  <meta name="description" content="بوابة AJ GoldHEN لجهاز PlayStation 4 — مكتب أحمد جاسم، المقدادية / حي العصري.">
+  <title>AJ GoldHEN Host | مكتب أحمد جاسم</title>
+  <style>
+    :root{
+      color-scheme:dark;
+      --bg:#030916;
+      --panel:#07172b;
+      --panel2:#0a203b;
+      --blue:#087bff;
+      --blue2:#23b9ff;
+      --gold:#f4b92f;
+      --gold2:#ffe18a;
+      --white:#f2f7ff;
+      --muted:#9aaec8;
+      --line:rgba(64,157,255,.34);
+      --green:#4bdc82;
+    }
+    *{box-sizing:border-box}
+    html{min-height:100%;background:var(--bg);scroll-behavior:smooth}
+    body{
+      margin:0;min-height:100vh;overflow-x:hidden;color:var(--white);
+      font-family:Tahoma,"Segoe UI",Arial,sans-serif;
+      background:
+        radial-gradient(ellipse at 52% 20%,rgba(10,91,190,.24),transparent 42%),
+        radial-gradient(ellipse at 88% 57%,rgba(0,115,255,.22),transparent 32%),
+        linear-gradient(145deg,#020610 0%,#061328 52%,#020713 100%);
+    }
+    body:before{
+      content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.22;
+      background-image:linear-gradient(rgba(40,123,220,.10) 1px,transparent 1px),
+                       linear-gradient(90deg,rgba(40,123,220,.10) 1px,transparent 1px);
+      background-size:42px 42px;
+      mask-image:linear-gradient(to bottom,black,transparent 82%);
+    }
+    a{color:inherit;text-decoration:none}
+    button,a{-webkit-tap-highlight-color:transparent}
+    a:focus-visible{outline:3px solid var(--gold2);outline-offset:4px}
+    .page{position:relative;z-index:1;width:min(1440px,100%);margin:0 auto;padding:28px 34px 20px}
+    .topline{display:flex;align-items:center;justify-content:space-between;gap:18px;direction:ltr}
+    .top-id{display:flex;align-items:center;gap:12px;color:#a7bdd8;font-size:11px;letter-spacing:2px;font-weight:700}
+    .top-id .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+    .firmware{
+      display:flex;align-items:center;gap:14px;padding:9px 17px;
+      border:1px solid rgba(55,158,255,.68);border-radius:8px;
+      background:linear-gradient(115deg,rgba(5,28,57,.95),rgba(7,59,112,.68));
+      box-shadow:0 0 22px rgba(0,105,255,.18),inset 0 0 16px rgba(18,126,255,.12);
+      direction:ltr;white-space:nowrap;
+    }
+    .firmware .ps{font-size:16px;font-weight:900;letter-spacing:2px}
+    .firmware .fw{font-size:10px;color:#a9c9ef;letter-spacing:1.5px}
+    .firmware strong{font-size:20px;color:var(--gold2);text-shadow:0 0 14px rgba(244,185,47,.3)}
+    .brand{
+      text-align:center;position:relative;padding:10px 10px 25px;margin:4px auto 0;
+      max-width:850px;
+    }
+    .brand:after{
+      content:"";display:block;width:min(620px,88%);height:1px;margin:18px auto 0;
+      background:linear-gradient(90deg,transparent,var(--blue2),var(--gold),transparent);
+      box-shadow:0 0 14px rgba(18,143,255,.5);
+    }
+    .brand-mark{width:210px;height:112px;display:block;margin:0 auto 3px;filter:drop-shadow(0 4px 18px rgba(5,117,255,.28))}
+    .office-name{
+      font-size:clamp(30px,4.2vw,54px);line-height:1.25;font-weight:900;letter-spacing:-1.2px;
+      color:#f3f7ff;text-shadow:0 2px 0 #50627a,0 0 24px rgba(0,128,255,.28);
+    }
+    .office-name span{
+      background:linear-gradient(180deg,#fff8d9 0%,#f1c34e 48%,#b67812 100%);
+      color:transparent;background-clip:text;-webkit-background-clip:text;
+    }
+    .address{
+      display:inline-flex;align-items:center;gap:9px;margin-top:11px;padding:8px 22px;
+      color:#141a24;font-size:15px;font-weight:900;
+      background:linear-gradient(100deg,#d99a1f,#ffe28b,#d99a1f);
+      clip-path:polygon(3% 0,97% 0,100% 50%,97% 100%,3% 100%,0 50%);
+    }
+    .address svg{width:17px;height:17px;fill:#121923;flex:none}
+    .phones{
+      display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px 25px;
+      margin:16px auto 0;direction:ltr;
+    }
+    .phone{
+      display:inline-flex;align-items:center;gap:10px;padding:7px 5px;
+      color:#f8fbff;font-size:clamp(16px,2vw,23px);font-weight:800;
+      font-variant-numeric:tabular-nums;text-shadow:0 0 12px rgba(255,255,255,.14);
+    }
+    .phone svg{width:20px;height:20px;fill:var(--gold);filter:drop-shadow(0 0 8px rgba(244,185,47,.4))}
+    .phone-sep{height:26px;width:1px;background:rgba(255,218,125,.55)}
+    .hero{
+      display:grid;grid-template-columns:1.03fr .97fr;align-items:center;gap:10px;
+      min-height:400px;padding:12px 0 25px;direction:rtl;
+    }
+    .hero-copy{position:relative;z-index:2;text-align:center;padding:20px 12px 20px 0}
+    .hero-kicker{font-size:11px;color:#9ec7f5;letter-spacing:4px;font-weight:800;direction:ltr}
+    .goldhen{
+      margin:9px 0 0;font-size:clamp(48px,7vw,91px);line-height:1.02;
+      font-weight:1000;letter-spacing:2px;direction:ltr;
+      color:var(--gold2);
+      background:linear-gradient(180deg,#fff2ac 0%,#ffd84c 37%,#c8810a 76%,#fff0a7 100%);
+      color:transparent;background-clip:text;-webkit-background-clip:text;
+      filter:drop-shadow(0 3px 0 #6c4308) drop-shadow(0 0 17px rgba(255,180,24,.28));
+    }
+    .exploit{
+      display:inline-block;margin-top:9px;padding:7px 25px 9px;
+      border:1px solid rgba(255,197,57,.86);border-radius:7px;
+      background:linear-gradient(100deg,rgba(3,12,27,.95),rgba(12,37,67,.88),rgba(3,12,27,.95));
+      color:#f5f8ff;font-size:clamp(15px,2.1vw,22px);font-weight:800;letter-spacing:8px;
+      box-shadow:0 0 18px rgba(255,187,40,.15),inset 0 0 18px rgba(0,111,255,.18);
+      direction:ltr;
+    }
+    .tagline{margin:20px 0 24px;color:#f4f8ff;font-size:clamp(17px,2.4vw,26px);font-weight:800;text-shadow:0 0 16px rgba(24,137,255,.36)}
+    .launch{
+      display:inline-flex;align-items:center;justify-content:center;gap:15px;min-width:min(420px,100%);
+      padding:18px 25px;border:2px solid var(--gold);border-radius:8px;
+      background:linear-gradient(105deg,#111923 0%,#38250a 42%,#111923 100%);
+      color:#fff1c5;font-size:20px;font-weight:900;
+      box-shadow:0 0 0 4px rgba(244,185,47,.06),0 0 24px rgba(244,185,47,.28),inset 0 0 22px rgba(255,183,36,.09);
+      transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+    }
+    .launch:hover{transform:translateY(-2px);border-color:#fff0b2;box-shadow:0 0 30px rgba(244,185,47,.38),inset 0 0 22px rgba(255,183,36,.12)}
+    .launch:active{transform:translateY(1px)}
+    .play{
+      width:35px;height:35px;display:grid;place-items:center;flex:none;
+      border-radius:50%;background:linear-gradient(145deg,#fff6ce,#e8a91e);
+      box-shadow:0 0 15px rgba(244,185,47,.4);
+    }
+    .play svg{width:16px;height:16px;fill:#141a23;margin-left:2px}
+    .launch-copy{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+    .launch-copy small{font-size:10px;font-weight:700;letter-spacing:1.5px;color:#e9c46e;direction:ltr}
+    .engine-note{margin:12px auto 0;max-width:420px;color:#8fa8c6;font-size:11px;line-height:1.8}
+    .console-stage{position:relative;min-height:365px;display:flex;align-items:center;justify-content:center}
+    .energy-ring{
+      position:absolute;width:min(410px,90%);aspect-ratio:1;border-radius:50%;
+      border:2px solid rgba(0,143,255,.5);
+      box-shadow:0 0 17px rgba(0,130,255,.55),inset 0 0 23px rgba(0,130,255,.2);
+      background:radial-gradient(circle,rgba(0,112,255,.2),rgba(0,112,255,.035) 57%,transparent 70%);
+    }
+    .energy-ring:before,.energy-ring:after{
+      content:"";position:absolute;inset:17px;border:1px solid rgba(40,177,255,.28);border-radius:50%;
+    }
+    .energy-ring:after{inset:42px;border-color:rgba(255,190,54,.2)}
+    .console-art{position:relative;width:min(100%,500px);height:auto;z-index:1;filter:drop-shadow(0 15px 28px rgba(0,0,0,.75))}
+    .feature-bar{
+      display:grid;grid-template-columns:repeat(4,1fr);align-items:stretch;
+      border:1px solid rgba(39,155,255,.74);border-radius:10px;overflow:hidden;
+      background:linear-gradient(105deg,rgba(4,18,38,.98),rgba(7,38,73,.98),rgba(4,18,38,.98));
+      box-shadow:0 0 20px rgba(0,114,255,.24),inset 0 0 20px rgba(14,123,255,.1);
+      margin:1px 0 20px;
+    }
+    .feature{
+      display:flex;align-items:center;justify-content:center;gap:12px;min-height:86px;padding:15px 12px;
+      border-left:1px solid rgba(64,154,234,.5);text-align:center;
+    }
+    .feature:last-child{border-left:0}
+    .feature-icon{width:37px;height:37px;flex:none;color:var(--gold)}
+    .feature:nth-child(2) .feature-icon{color:#ffbf27}
+    .feature:nth-child(3) .feature-icon{color:var(--green)}
+    .feature:nth-child(4) .feature-icon{color:#39bbff}
+    .feature strong{display:block;font-size:13px;color:#f2f6ff;line-height:1.6}
+    .feature span{display:block;margin-top:2px;color:#93abc7;font-size:10px;line-height:1.5}
+    .footer{
+      display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+      padding:13px 2px 0;border-top:1px solid rgba(51,135,218,.38);
+      color:#8197b4;font-size:11px;
+    }
+    .footer strong{color:#e5bd5e;letter-spacing:1px;direction:ltr}
+    .footer-tag{color:#d6e4f7}
+    .map-link{color:#f2c65e;font-weight:800}
+    @media(max-width:900px){
+      .page{padding:22px 22px 16px}
+      .hero{min-height:0;grid-template-columns:1fr 1fr}
+      .console-stage{min-height:300px}
+      .feature{gap:8px;padding:12px 7px}
+      .feature-icon{width:30px;height:30px}
+    }
+    @media(max-width:650px){
+      .page{padding:15px 14px 14px}
+      .top-id{font-size:9px;letter-spacing:1.2px}
+      .firmware{padding:8px 10px;gap:8px}
+      .firmware .ps{font-size:12px}
+      .firmware strong{font-size:17px}
+      .brand{padding:9px 0 18px}
+      .brand-mark{width:160px;height:88px}
+      .office-name{font-size:clamp(26px,7.5vw,38px)}
+      .address{font-size:13px;padding:8px 17px}
+      .phones{gap:3px 16px;margin-top:9px}
+      .phone{font-size:16px;gap:7px}
+      .phone svg{width:17px;height:17px}
+      .phone-sep{height:20px}
+      .hero{display:flex;flex-direction:column-reverse;gap:0;padding:0 0 18px}
+      .console-stage{width:100%;min-height:245px;margin-top:2px}
+      .console-art{width:min(94%,390px)}
+      .energy-ring{width:250px}
+      .hero-copy{width:100%;padding:8px 0 10px}
+      .hero-kicker{font-size:9px;letter-spacing:2.3px}
+      .goldhen{font-size:58px}
+      .exploit{font-size:14px;letter-spacing:5px;margin-top:6px}
+      .tagline{font-size:17px;margin:14px 0 18px}
+      .launch{min-width:0;width:min(100%,390px);padding:15px 16px;font-size:17px}
+      .play{width:31px;height:31px}
+      .feature-bar{grid-template-columns:repeat(2,1fr)}
+      .feature{min-height:72px;border-bottom:1px solid rgba(64,154,234,.34)}
+      .feature:nth-child(2){border-left:0}
+      .feature:nth-child(3),.feature:nth-child(4){border-bottom:0}
+      .feature strong{font-size:12px}
+      .footer{justify-content:center;text-align:center;line-height:1.8}
+    }
+    @media(max-width:370px){
+      .page{padding-left:10px;padding-right:10px}
+      .topline{gap:7px}
+      .top-id{font-size:8px}
+      .firmware{padding:7px 8px}
+      .firmware .fw{font-size:8px}
+      .firmware strong{font-size:15px}
+      .phone{font-size:14px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      *,*:before,*:after{scroll-behavior:auto!important;transition:none!important}
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="topline">
+      <div class="top-id"><i class="dot"></i><span>AJ TEAM · PS4 HOST PLATFORM</span></div>
+      <div class="firmware" aria-label="PlayStation 4 Firmware 14.05">
+        <span class="ps">PS4</span><span class="fw">FIRMWARE</span><strong>14.05</strong>
+      </div>
+    </div>
+
+    <header class="brand">
+      <svg class="brand-mark" viewBox="0 0 260 138" role="img" aria-label="شعار AJ">
+        <defs>
+          <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffffff"/><stop offset=".42" stop-color="#aebed2"/><stop offset=".7" stop-color="#eef4fb"/><stop offset="1" stop-color="#657991"/>
+          </linearGradient>
+          <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff1a9"/><stop offset=".45" stop-color="#f3bd37"/><stop offset="1" stop-color="#9a5e08"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="130" cy="92" rx="106" ry="27" fill="none" stroke="url(#gold)" stroke-width="6" transform="rotate(-9 130 92)"/>
+        <path d="M91 30 L103 10 L115 29 L129 5 L143 29 L157 10 L168 31 L164 43 L95 43 Z" fill="url(#gold)" stroke="#ffe8a0" stroke-width="2"/>
+        <circle cx="103" cy="12" r="4" fill="#fff1b0"/><circle cx="129" cy="7" r="4" fill="#fff1b0"/><circle cx="157" cy="12" r="4" fill="#fff1b0"/>
+        <text x="130" y="103" text-anchor="middle" font-family="Arial,sans-serif" font-size="88" font-weight="900" font-style="italic" letter-spacing="-9" fill="url(#silver)" stroke="#31455f" stroke-width="1.5">AJ</text>
+        <path d="M28 115 Q126 142 225 108" fill="none" stroke="url(#gold)" stroke-width="3"/>
+      </svg>
+      <div class="office-name">مكتب <span>أحمد جاسم</span></div>
+      <a class="address" href="https://www.google.com/maps/search/?api=1&query=المقدادية%20حي%20العصري%20ديالى%20العراق" target="_blank" rel="noopener" aria-label="الموقع: المقدادية، حي العصري">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.1 7 13 7 13s7-7.9 7-13a7 7 0 0 0-7-7zm0 9.7A2.7 2.7 0 1 1 12 6.3a2.7 2.7 0 0 1 0 5.4z"/></svg>
+        المقدادية / حي العصري
+      </a>
+      <div class="phones" aria-label="أرقام الاتصال">
+        <a class="phone" href="tel:07735884550"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.1.36 2.3.56 3.6.56a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.26.2 2.46.56 3.59a1 1 0 0 1-.25 1.02z"/></svg>07735884550</a>
+        <i class="phone-sep" aria-hidden="true"></i>
+        <a class="phone" href="tel:07711013600"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.1.36 2.3.56 3.6.56a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.26.2 2.46.56 3.59a1 1 0 0 1-.25 1.02z"/></svg>07711013600</a>
+      </div>
+    </header>
+
+    <section class="hero" aria-label="بوابة التشغيل">
+      <div class="hero-copy">
+        <div class="hero-kicker">AJ · PERFORMANCE HOST</div>
+        <div class="goldhen">GoldHEN</div>
+        <div class="exploit">EXPLOIT HOST</div>
+        <p class="tagline">تفعيل مجاني .. سريع .. ومستقر</p>
+        <a class="launch" href="https://kar0218.github.io/1405/" aria-label="بدء تشغيل GoldHEN على PS4 Firmware 14.05">
+          <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5c0-.8.9-1.3 1.6-.9l11 7.1a1.5 1.5 0 0 1 0 2.6l-11 7.1c-.7.4-1.6-.1-1.6-.9z"/></svg></span>
+          <span class="launch-copy"><span>بدء تشغيل GoldHEN</span><small>START EXPLOIT · FW 14.05</small></span>
+        </a>
+        <p class="engine-note">يفتح الزر محرك التشغيل المخصص للإصدار المستهدف. بعد أول تحميل، أكمل تهيئة التخزين المؤقت من صفحة المحرك نفسه.</p>
+      </div>
+
+      <div class="console-stage" aria-label="جهاز PlayStation 4 ووحدة التحكم">
+        <div class="energy-ring" aria-hidden="true"></div>
+        <svg class="console-art" viewBox="0 0 560 500" role="img" aria-label="رسم توضيحي لجهاز PlayStation 4 ويد التحكم">
+          <defs>
+            <linearGradient id="psTop" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#42546b"/><stop offset=".42" stop-color="#151f2d"/><stop offset="1" stop-color="#070d18"/></linearGradient>
+            <linearGradient id="psSide" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#101b2a"/><stop offset=".42" stop-color="#26394f"/><stop offset="1" stop-color="#050a12"/></linearGradient>
+            <linearGradient id="blueLine" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#0077ff"/><stop offset=".5" stop-color="#6bdcff"/><stop offset="1" stop-color="#006dff"/></linearGradient>
+            <linearGradient id="pad" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#263346"/><stop offset=".5" stop-color="#080e18"/><stop offset="1" stop-color="#03070e"/></linearGradient>
+            <filter id="glow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <ellipse cx="302" cy="464" rx="218" ry="17" fill="#007bff" opacity=".23" filter="url(#glow)"/>
+          <path d="M160 65 L391 34 L487 87 L487 366 L386 403 L160 370 Z" fill="url(#psTop)" stroke="#365b82" stroke-width="2"/>
+          <path d="M160 65 L196 47 L422 72 L391 91 Z" fill="#4c6077" opacity=".75"/>
+          <path d="M160 65 L196 47 L196 375 L160 370 Z" fill="url(#psSide)" stroke="#1c2e43"/>
+          <path d="M196 47 L226 54 L226 384 L196 375 Z" fill="#0b1421" stroke="#263a51"/>
+          <path d="M160 225 L391 251 L487 220" fill="none" stroke="url(#blueLine)" stroke-width="5" filter="url(#glow)"/>
+          <path d="M160 370 L386 403 L487 366" fill="none" stroke="#263b55" stroke-width="5"/>
+          <path d="M190 391 L425 420 L492 394 L492 409 L422 441 L190 412 Z" fill="#091321" stroke="#1d3e66" stroke-width="2"/>
+          <path d="M224 81 L374 100" stroke="#91b7e0" opacity=".2" stroke-width="2"/>
+          <g transform="translate(360 276)" opacity=".85">
+            <path d="M0 0 l17 8 -17 8z" fill="#d8eaff"/>
+            <text x="18" y="14" fill="#d8eaff" font-size="18" font-family="Arial" font-weight="700">PS</text>
+          </g>
+          <!-- DualShock controller -->
+          <g transform="translate(103 329)">
+            <path d="M70 27 C46 20 30 25 20 43 L2 90 C-9 120 10 144 37 136 L95 116 L166 116 L225 136 C252 144 271 120 260 90 L242 43 C232 25 216 20 192 27 C153 38 109 38 70 27Z" fill="url(#pad)" stroke="#71849a" stroke-width="2.5"/>
+            <path d="M85 29 Q130 10 177 29 L177 69 L85 69 Z" fill="#111c2a" stroke="#566d88" stroke-width="2"/>
+            <rect x="97" y="34" width="68" height="24" rx="5" fill="#182638" stroke="#344b66"/>
+            <circle cx="54" cy="76" r="23" fill="#101a27" stroke="#72849b" stroke-width="3"/>
+            <circle cx="54" cy="76" r="13" fill="#27384c"/>
+            <circle cx="208" cy="76" r="23" fill="#101a27" stroke="#72849b" stroke-width="3"/>
+            <circle cx="208" cy="76" r="13" fill="#27384c"/>
+            <g fill="#8ea5c0" stroke="#111a27" stroke-width="2">
+              <rect x="25" y="46" width="16" height="45" rx="3"/>
+              <rect x="10" y="61" width="46" height="16" rx="3"/>
+            </g>
+            <g fill="#111923" stroke="#94aac4" stroke-width="1.7">
+              <circle cx="225" cy="47" r="9"/><circle cx="244" cy="67" r="9"/><circle cx="225" cy="87" r="9"/><circle cx="206" cy="67" r="9"/>
+            </g>
+            <g font-family="Arial" font-size="11" font-weight="900" text-anchor="middle">
+              <text x="225" y="51" fill="#60bfff">△</text><text x="244" y="71" fill="#f28caa">○</text>
+              <text x="225" y="91" fill="#65a7ff">×</text><text x="206" y="71" fill="#d9a0ed">□</text>
+            </g>
+            <path d="M118 99 h26" stroke="#52667d" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <path d="M35 450 H510" stroke="#1587ff" stroke-width="2" opacity=".55" filter="url(#glow)"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="feature-bar" aria-label="مميزات المنصة">
+      <div class="feature">
+        <svg class="feature-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="9" y="9" width="22" height="22" rx="3"/><path d="M14 2v7M20 2v7M26 2v7M14 31v7M20 31v7M26 31v7M2 14h7M2 20h7M2 26h7M31 14h7M31 20h7M31 26h7"/><path d="M15 16h10v8H15z"/></svg>
+        <div><strong>مخصص للإصدار المستهدف</strong><span>PS4 · Firmware 14.05</span></div>
+      </div>
+      <div class="feature">
+        <svg class="feature-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M23 2L8 22h10l-2 16 16-22H21z"/></svg>
+        <div><strong>مسار تشغيل خفيف</strong><span>تقليل الملفات والتحميل الزائد</span></div>
+      </div>
+      <div class="feature">
+        <svg class="feature-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 3l14 5v10c0 9-6 15-14 19C12 33 6 27 6 18V8z"/><path d="M12 20l5 5 11-12"/></svg>
+        <div><strong>GoldHEN حديث</strong><span>v2.4b19.3</span></div>
+      </div>
+      <div class="feature">
+        <svg class="feature-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M20 3l4.5 9.2 10.2 1.5-7.4 7.2 1.8 10.2L20 26.3 10.9 31l1.8-10.2-7.4-7.2 10.2-1.5z"/><path d="M20 13v10M15 18h10"/></svg>
+        <div><strong>هوية مكتب أحمد جاسم</strong><span>AJ Team · واجهة مستقلة</span></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div><strong>AJ TEAM</strong><span> &nbsp; | &nbsp; Powered by AJ Team</span></div>
+      <div class="footer-tag">بوابة تشغيل مستقلة · <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=المقدادية%20حي%20العصري%20ديالى%20العراق" target="_blank" rel="noopener">المقدادية / حي العصري</a></div>
+    </footer>
+  </main>
+</body>
+</html>
