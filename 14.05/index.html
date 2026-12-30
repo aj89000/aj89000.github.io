@@ -4,22 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#020817">
-<meta name="description" content="AJ 14.05 — مكتب أحمد جاسم">
+<meta name="description" content="AJ 14.05 — مكتب أحمد جاسم | GoldHEN PS4 Firmware 9.00–14.05">
 <title>AJ 14.05 | مكتب أحمد جاسم</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#020817}
 body{display:flex;align-items:center;justify-content:center}
 #screen{position:relative;width:100vw;height:100vh;display:flex;align-items:center;justify-content:center;background:#020817}
-#art{display:block;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
-#run{position:absolute;left:20.2%;top:65.4%;width:58.2%;height:19.2%;display:block;background:transparent;border:0;outline:0;cursor:pointer;text-decoration:none}
+#canvas{position:relative;flex:0 0 auto;width:min(100vw,177.7778vh);aspect-ratio:16/9;overflow:hidden}
+#art{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:fill;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+#run{position:absolute;left:20.2%;top:65.4%;width:58.2%;height:19.2%;display:block;background:transparent;border:0;outline:0;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
 #run:focus-visible{outline:3px solid rgba(255,207,79,.95);outline-offset:-5px;border-radius:12px}
-#notice{display:none;position:absolute;left:50%;bottom:5%;transform:translateX(-50%);max-width:90%;padding:10px 16px;background:rgba(1,9,22,.96);border:1px solid #f0bb3e;border-radius:8px;color:#fff2ca;font:700 14px/1.7 Tahoma,Arial,sans-serif;text-align:center;box-shadow:0 0 20px rgba(0,120,255,.35)}
-#notice.show{display:block}
-@media (orientation:portrait){
- #art{width:100%;height:auto;max-height:100%;object-fit:contain}
- #run{left:20.2%;top:65.4%;width:58.2%;height:19.2%}
-}
 </style>
 <script src="image-parts/part01.js"></script>
 <script src="image-parts/part02.js"></script>
@@ -50,40 +45,20 @@ body{display:flex;align-items:center;justify-content:center}
 </head>
 <body>
 <main id="screen" aria-label="AJ 14.05 — مكتب أحمد جاسم">
- <img id="art" alt="واجهة AJ 14.05 المعتمدة — مكتب أحمد جاسم">
- <a id="run" href="https://kar0218.github.io/1405/" aria-label="بدء تشغيل GoldHEN على جهاز PS4 بإصدار 14.05"></a>
- <div id="notice" role="status" aria-live="polite"></div>
+ <div id="canvas">
+  <img id="art" alt="واجهة AJ المعتمدة — مكتب أحمد جاسم">
+  <a id="run" href="https://x-f1reball-x.github.io/ps4-jb/host/index.html" aria-label="فتح مضيف GoldHEN للإصدارات 9.00 إلى 14.05"></a>
+ </div>
 </main>
 <script>
 (function(){
  var art=document.getElementById("art");
- var run=document.getElementById("run");
- var notice=document.getElementById("notice");
  var encoded=window.__AJ_APPROVED_IMAGE||"";
  if(encoded.length!==48604){
-   notice.textContent="تعذر تحميل صورة الواجهة كاملة. حدّث الصفحة بعد اكتمال التخزين المؤقت.";
-   notice.className="show";
+   art.alt="تعذر تحميل صورة AJ المعتمدة كاملة. أعد تحميل الصفحة بعد اكتمال التخزين المؤقت.";
    return;
  }
  art.src="data:image/jpeg;base64,"+encoded;
- function detectedFirmware(){
-   var ua=navigator.userAgent||"";
-   var m=/PlayStation\s+4[\/ ](\d+)\.(\d+)/i.exec(ua);
-   if(!m)return null;
-   var minor=parseInt(m[2],16).toString(16);
-   if(minor.length<2)minor="0"+minor;
-   return m[1]+"."+minor;
- }
- run.addEventListener("click",function(e){
-   var fw=detectedFirmware();
-   if(fw!=="14.05"){
-     e.preventDefault();
-     notice.textContent=fw
-       ? "هذا المشروع مخصص للإصدار 14.05 فقط. الإصدار المكتشف: "+fw
-       : "افتح المشروع من متصفح جهاز PS4 بإصدار 14.05 لبدء التشغيل.";
-     notice.className="show";
-   }
- });
 })();
 </script>
 </body>
