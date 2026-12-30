@@ -271,7 +271,7 @@
           <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5c0-.8.9-1.3 1.6-.9l11 7.1a1.5 1.5 0 0 1 0 2.6l-11 7.1c-.7.4-1.6-.1-1.6-.9z"/></svg></span>
           <span class="launch-copy"><span>بدء تشغيل GoldHEN</span><small>START EXPLOIT</small></span>
         </a>
-        <p class="engine-note">يفتح الزر محرك التشغيل المخصص للإصدار المستهدف. بعد أول تحميل، أكمل تهيئة التخزين المؤقت من صفحة المحرك نفسه.</p>
+        <p class="engine-note" id="launch-status" role="status" aria-live="polite">المشروع مخصص لجهاز PS4 بنظام 14.05 فقط. سيتم التحقق من إصدار الجهاز قبل فتح محرك التشغيل.</p>
       </div>
 
       <div class="console-stage" aria-label="جهاز PlayStation 4 ووحدة التحكم">
@@ -348,5 +348,31 @@
       <div class="footer-tag">بوابة تشغيل مستقلة · <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=المقدادية%20حي%20العصري%20ديالى%20العراق" target="_blank" rel="noopener">المقدادية / حي العصري</a></div>
     </footer>
   </main>
+
+<script>
+(function(){
+  var launch=document.querySelector('.launch');
+  var status=document.getElementById('launch-status');
+  if(!launch || !status) return;
+  function getFirmware(){
+    var ua=navigator.userAgent || '';
+    var match=/PlayStation\\s+4[\\/ ](\\d+)\\.(\\d+)/i.exec(ua);
+    if(!match) return null;
+    var minor=parseInt(match[2],16).toString(16);
+    if(minor.length<2) minor='0'+minor;
+    return match[1]+'.'+minor;
+  }
+  launch.addEventListener('click',function(event){
+    var fw=getFirmware();
+    if(fw!=='14.05'){
+      event.preventDefault();
+      status.textContent=fw ? ('هذا المشروع مخصص للإصدار 14.05 فقط. الإصدار المكتشف: '+fw+'. لم يتم تشغيل المحرك.') : 'افتح هذه الصفحة من متصفح جهاز PS4 بإصدار 14.05 حتى يتم التحقق قبل التشغيل.';
+      status.style.color='#ffd58a';
+      return;
+    }
+    status.textContent='تم التعرف على PS4 بإصدار 14.05. يجري فتح محرك التشغيل.';
+  });
+})();
+</script>
 </body>
 </html>
