@@ -16,37 +16,11 @@ body{display:flex;align-items:center;justify-content:center}
 #run{position:absolute;left:20.2%;top:65.4%;width:58.2%;height:19.2%;display:block;background:transparent;border:0;outline:0;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
 #run:focus-visible{outline:3px solid rgba(255,207,79,.95);outline-offset:-5px;border-radius:12px}
 </style>
-<script src="image-parts/part01.js"></script>
-<script src="image-parts/part02.js"></script>
-<script src="image-parts/part02b.js"></script>
-<script src="image-parts/part03.js"></script>
-<script src="image-parts/part04.js"></script>
-<script src="image-parts/part05a.js"></script>
-<script src="image-parts/part05b.js"></script>
-<script src="image-parts/part05c.js"></script>
-<script src="image-parts/part06.js"></script>
-<script src="image-parts/part07a.js"></script>
-<script src="image-parts/part07b.js"></script>
-<script src="image-parts/part08a.js"></script>
-<script src="image-parts/part08b.js"></script>
-<script src="image-parts/part09a.js"></script>
-<script src="image-parts/part09b.js"></script>
-<script src="image-parts/part10a.js"></script>
-<script src="image-parts/part10b.js"></script>
-<script src="image-parts/part11a.js"></script>
-<script src="image-parts/part11b.js"></script>
-<script src="image-parts/part12a.js"></script>
-<script src="image-parts/part12b.js"></script>
-<script src="image-parts/part13a.js"></script>
-<script src="image-parts/part13b.js"></script>
-<script src="image-parts/part14a.js"></script>
-<script src="image-parts/part14b.js"></script>
-<script src="image-parts/part15.js"></script>
 </head>
 <body>
 <main id="screen" aria-label="AJ 14.05 — مكتب أحمد جاسم">
  <div id="canvas">
-  <img id="art" alt="واجهة AJ المعتمدة — مكتب أحمد جاسم">
+  <img id="art" src="artwork.jpg" alt="واجهة AJ المعتمدة — مكتب أحمد جاسم">
   <a id="run" href="https://x-f1reball-x.github.io/ps4-jb/host/index.html" aria-label="فتح مضيف GoldHEN للإصدارات 9.00 إلى 14.05"></a>
  </div>
 </main>
@@ -65,7 +39,6 @@ body{display:flex;align-items:center;justify-content:center}
  try{if(appCache.status===appCache.UPDATEREADY)activateUpdate();}catch(e){}
 })();
 (function(){
- var art=document.getElementById("art");
  var canvas=document.getElementById("canvas");
  function fitCanvas(){
    var vw=window.innerWidth||document.documentElement.clientWidth||640;
@@ -78,12 +51,7 @@ body{display:flex;align-items:center;justify-content:center}
  }
  fitCanvas();
  if(window.addEventListener) window.addEventListener("resize",fitCanvas,false);
- var encoded=window.__AJ_APPROVED_IMAGE||"";
- if(encoded.length!==48604){
-   art.alt="تعذر تحميل صورة AJ المعتمدة كاملة. أعد تحميل الصفحة بعد اكتمال التخزين المؤقت.";
-   return;
- }
- art.src="data:image/jpeg;base64,"+encoded;
+
 })();
 </script>
 </body>

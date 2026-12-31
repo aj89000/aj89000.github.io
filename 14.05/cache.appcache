@@ -1,34 +1,9 @@
 CACHE MANIFEST
-# AJ 14.05 approved artwork and multi-firmware launcher rev-7 2026-12-30
+# AJ 14.05 approved artwork 1672x941 high quality and multi-firmware launcher rev-8 2026-12-31
 
 CACHE:
 index.html
-image-parts/part01.js
-image-parts/part02.js
-image-parts/part02b.js
-image-parts/part03.js
-image-parts/part04.js
-image-parts/part05a.js
-image-parts/part05b.js
-image-parts/part05c.js
-image-parts/part06.js
-image-parts/part07a.js
-image-parts/part07b.js
-image-parts/part08a.js
-image-parts/part08b.js
-image-parts/part09a.js
-image-parts/part09b.js
-image-parts/part10a.js
-image-parts/part10b.js
-image-parts/part11a.js
-image-parts/part11b.js
-image-parts/part12a.js
-image-parts/part12b.js
-image-parts/part13a.js
-image-parts/part13b.js
-image-parts/part14a.js
-image-parts/part14b.js
-image-parts/part15.js
+artwork.jpg
 
 NETWORK:
 *
