@@ -56,18 +56,40 @@ body{display:flex;align-items:center;justify-content:center}
 
 })();
 
-/* AJ-AUTOSTART-5S: keep the approved artwork on screen for five seconds, then open the local auto-start host. */
+/* AJ 14.05: finish caching every bundled host file before the five-second branded handoff. */
 (function(){
-  var target = "host/index.html";
   if (!/PlayStation\s*4/i.test(navigator.userAgent || "")) return;
+  var target = "host/index.html?ajBrandSeen=1";
+  var appCache = window.applicationCache;
+  var started = false;
   function scheduleRedirect(){
+    if (started) return;
+    started = true;
     window.setTimeout(function(){
       try { window.location.replace(target); }
       catch(e) { window.location.href = target; }
     }, 5000);
   }
-  if (document.readyState === "complete") scheduleRedirect();
-  else window.addEventListener("load", scheduleRedirect, false);
+  if (!appCache || !appCache.addEventListener) {
+    scheduleRedirect();
+    return;
+  }
+  var idle = typeof appCache.IDLE === "number" ? appCache.IDLE : 1;
+  var updated = typeof appCache.UPDATEREADY === "number" ? appCache.UPDATEREADY : 4;
+  if (appCache.status === updated) {
+    try { appCache.swapCache(); } catch(e) {}
+    window.location.reload();
+    return;
+  }
+  if (appCache.status === idle) {
+    scheduleRedirect();
+    return;
+  }
+  appCache.addEventListener("cached", scheduleRedirect, false);
+  appCache.addEventListener("noupdate", scheduleRedirect, false);
+  appCache.addEventListener("error", function(){
+    if (appCache.status === idle) scheduleRedirect();
+  }, false);
 })();
 
 </script>
