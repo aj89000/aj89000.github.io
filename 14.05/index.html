@@ -58,6 +58,13 @@ body{display:flex;align-items:center;justify-content:center}
 
 /* AJ 14.05: finish caching every bundled host file before the five-second branded handoff. */
 (function(){
+  /* Returned here only after confirmed GoldHEN success: keep the office artwork on screen. */
+  if ((window.location.hash || "") === "#ajDone") {
+    try {
+      if (window.history && history.replaceState) history.replaceState(null, "", window.location.pathname);
+    } catch (e) {}
+    return;
+  }
   if (!/PlayStation\s*4/i.test(navigator.userAgent || "")) return;
   var target = "host/index.html#ajBrandSeen";
   var appCache = window.applicationCache;

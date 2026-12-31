@@ -1067,19 +1067,14 @@ window.jailbreakSuccess = function () {
     try { document.body.className = 'done'; } catch (eB) {}
     try { showLoader(); } catch (eL) {}
     try { detectInfo(); } catch (eI) {}
-    /* AJ 14.05: close the PS4 browser after confirmed GoldHEN success. */
+    /* AJ 14.05: after confirmed success, return to the approved office artwork.
+       Keep the browser open so the user can close it manually without invoking PSN. */
     if (/PlayStation\s*4/i.test(navigator.userAgent || '')) {
       setTimeout(function () {
         if (!window.__fbDoneOnce) return;
-        try {
-          var exitLink = document.createElement('a');
-          exitLink.href = 'psns:';
-          exitLink.target = '_self';
-          exitLink.style.display = 'none';
-          document.body.appendChild(exitLink);
-          exitLink.click();
-        } catch (eX) {
-          try { window.location.href = 'psns:'; } catch (eY) {}
+        try { window.location.replace('../index.html#ajDone'); }
+        catch (eX) {
+          try { window.location.href = '../index.html#ajDone'; } catch (eY) {}
         }
       }, 1500);
     }
