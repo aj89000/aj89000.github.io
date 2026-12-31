@@ -273,6 +273,8 @@ body.fail #dbgStage,body.done .st-note{display:none!important}
 </style>
 </head>
 <body>
+<script>window.__AJ_BRAND_IMAGE='../../artwork.jpg';</script>
+<script src="../../aj-gate.js"></script>
 <div class="wrap">
   <div class="ver-pill" id="appVer">9.00-14.05</div>
 
@@ -2359,8 +2361,21 @@ document.getElementById("b").onclick=__go;
     if (already) {
       setText('sub', 'Already jailbroken this session.');
     } else if (runOnce) {
-      showRunning();
-      setTimeout(function () { window.__go(); }, 150);
+      if (typeof window.__AJ_WAIT_FOR_START === 'function') {
+        window.__AJ_WAIT_FOR_START(function () {
+          showRunning();
+          setTimeout(function () { window.__go(); }, 150);
+        }, function (message) {
+          setText('sub', message);
+          var offlineMsg = document.getElementById('msg');
+          if (offlineMsg) {
+            offlineMsg.textContent = message;
+            offlineMsg.style.display = 'block';
+          }
+        });
+      } else {
+        setText('sub', 'Offline preparation helper missing. Connect once and reopen AJ 14.05.');
+      }
     }
   } catch (e) {}
 })();
