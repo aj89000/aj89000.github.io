@@ -2248,6 +2248,14 @@ document.getElementById("b").onclick=__go;
     if (loader) loader.hidden = false;
     document.body.className = 'done';
     recordRun('ok');
+    /* Return to AJ artwork only after the 14.05 exploit reports X1408S-DONE. */
+    setTimeout(function () {
+      if (!finished || document.body.className.indexOf('done') < 0) return;
+      try { window.location.replace('../../index.html#ajDone'); }
+      catch (eNav) {
+        try { window.location.href = '../../index.html#ajDone'; } catch (eNav2) {}
+      }
+    }, 1500);
   }
   function finishFail() {
     if (finished) return;
