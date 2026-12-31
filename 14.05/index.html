@@ -59,7 +59,7 @@ body{display:flex;align-items:center;justify-content:center}
 /* AJ 14.05: finish caching every bundled host file before the five-second branded handoff. */
 (function(){
   if (!/PlayStation\s*4/i.test(navigator.userAgent || "")) return;
-  var target = "host/index.html?ajBrandSeen=1";
+  var target = "host/index.html#ajBrandSeen";
   var appCache = window.applicationCache;
   var started = false;
   function scheduleRedirect(){
