@@ -253,6 +253,8 @@ body.fail #runSteps{display:none!important}
 </style>
 </head>
 <body>
+<script>window.__AJ_BRAND_IMAGE='../artwork.jpg';</script>
+<script src="../aj-gate.js"></script>
 <script>window.__wobAutoStart=false;</script>
 <script>
 window.__fbShowWelcomeNow = function () {
@@ -446,7 +448,7 @@ window.jailbreakSuccess = function () {
       clearAuto();
       try { sessionStorage.removeItem('x1408s_try'); } catch (e1405) {}
       try { sessionStorage.setItem('fb_1405_run_once', '1'); } catch (eR) {}
-      location.replace('1405/index.html');
+      location.replace('1405/index.html?ajBrandSeen=1');
       return;
     }
     if (isFw1404()) {
@@ -1145,6 +1147,20 @@ window.jailbreakSuccess = function () {
     }, false);
   })();
 
+  function waitForAjReady(start) {
+    var sub = document.getElementById('sub');
+    if (sub) sub.textContent = 'Preparing offline files...';
+    if (typeof window.__AJ_WAIT_FOR_START !== 'function') {
+      if (sub) sub.textContent = 'Offline preparation helper missing. Reopen AJ 14.05 while online.';
+      return;
+    }
+    window.__AJ_WAIT_FOR_START(function () {
+      start();
+    }, function (message) {
+      if (sub) sub.textContent = message;
+    });
+  }
+
   if (alreadyDone()) {
     b.disabled = true;
     var subDone = document.getElementById('sub');
@@ -1152,15 +1168,17 @@ window.jailbreakSuccess = function () {
   } else if (wasStarted() && document.body.className.indexOf('done') < 0) {
     applyRetryStyle();
     var retrySub = document.getElementById('sub');
-    if (retrySub) retrySub.textContent = 'Retrying automatically...';
-    setTimeout(function () { startOnce(); }, 250);
+    if (retrySub) retrySub.textContent = 'Retrying after offline files are ready...';
+    waitForAjReady(function () { setTimeout(function () { startOnce(); }, 250); });
   } else {
-    /* AJ 14.05: use the host's existing startup routine without a manual button. */
+    /* AJ 14.05: preserve the original host startup, but only after cache and branding are ready. */
     try { sessionStorage.setItem(COUNT, '0'); } catch (e) {}
-    markStarted();
-    var autoSub = document.getElementById('sub');
-    if (autoSub) autoSub.textContent = 'Starting automatically...';
-    setTimeout(function () { startOnce(); }, 650);
+    waitForAjReady(function () {
+      markStarted();
+      var autoSub = document.getElementById('sub');
+      if (autoSub) autoSub.textContent = 'Starting automatically...';
+      setTimeout(function () { startOnce(); }, 650);
+    });
   }
 })();
 </script>
