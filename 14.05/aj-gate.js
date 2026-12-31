@@ -80,7 +80,11 @@
     }
     ac.addEventListener("cached", finish, false);
     ac.addEventListener("noupdate", finish, false);
-    ac.addEventListener("updateready", reloadUpdatedCache, false);
+    ac.addEventListener("updateready", function () {
+      /* The main host already handles this event and reloads after swapping its cache. */
+      if (/\/host\/index\.html$/i.test(location.pathname || "")) return;
+      reloadUpdatedCache();
+    }, false);
     ac.addEventListener("error", function () {
       if (ac.status === idle) finish();
       else fail("لم يكتمل حفظ ملفات التشغيل. اتصل بالإنترنت مرة واحدة، ثم افتح AJ 14.05 مجدداً.");
