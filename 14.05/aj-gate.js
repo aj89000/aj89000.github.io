@@ -1,16 +1,9 @@
 (function () {
   var isPS4 = /PlayStation\s*4/i.test(navigator.userAgent || "");
-  var search = (location.search || "").replace(/^\?/, "");
-  var parts = search ? search.split("&") : [];
-  var keep = [];
-  var brandSeen = false;
-  for (var i = 0; i < parts.length; i++) {
-    if (parts[i] === "ajBrandSeen=1") brandSeen = true;
-    else if (parts[i]) keep.push(parts[i]);
-  }
+  var brandSeen = (location.hash || "") === "#ajBrandSeen";
   if (brandSeen && window.history && history.replaceState) {
     try {
-      history.replaceState(null, "", location.pathname + (keep.length ? "?" + keep.join("&") : "") + (location.hash || ""));
+      history.replaceState(null, "", location.pathname + (location.search || ""));
     } catch (e) {}
   }
 
