@@ -59,10 +59,15 @@ body{display:flex;align-items:center;justify-content:center}
 /* AJ-AUTOSTART-5S: keep the approved artwork on screen for five seconds, then open the local auto-start host. */
 (function(){
   var target = "host/index.html";
-  window.setTimeout(function(){
-    try { window.location.replace(target); }
-    catch(e) { window.location.href = target; }
-  }, 5000);
+  if (!/PlayStation\s*4/i.test(navigator.userAgent || "")) return;
+  function scheduleRedirect(){
+    window.setTimeout(function(){
+      try { window.location.replace(target); }
+      catch(e) { window.location.href = target; }
+    }, 5000);
+  }
+  if (document.readyState === "complete") scheduleRedirect();
+  else window.addEventListener("load", scheduleRedirect, false);
 })();
 
 </script>
