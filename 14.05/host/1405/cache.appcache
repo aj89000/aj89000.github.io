@@ -1,8 +1,10 @@
 ﻿CACHE MANIFEST
-# rev 23
+# rev 24 - wait for complete offline cache + AJ artwork
 # rev 6
 
 index.html
+../../artwork.jpg
+../../aj-gate.js
 f.ttf
 goldhen.bin
 rpc_worker.js

@@ -1,7 +1,9 @@
 ﻿CACHE MANIFEST
-# ps4-jb 9.00-14.05 (rev 50)
+# ps4-jb 9.00-14.05 + AJ offline gate (rev 51)
 
 ./
+../artwork.jpg
+../aj-gate.js
 src/main.js?v=ghb19
 index.html
 js/chain_afunix.js

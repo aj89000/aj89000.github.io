@@ -1,9 +1,10 @@
 CACHE MANIFEST
-# AJ 14.05 approved artwork 1672x941 + local automatic GoldHEN host rev-11 2026-12-31
+# AJ 14.05 offline-ready cache gate + repeated office branding rev-12 2026-12-31
 
 CACHE:
 index.html
 artwork.jpg
+aj-gate.js
 
 host/index.html
 host/cache.appcache
