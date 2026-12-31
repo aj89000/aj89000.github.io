@@ -445,10 +445,11 @@ window.jailbreakSuccess = function () {
     elapsedStart = Date.now();
     if (elapsedTimer) { clearInterval(elapsedTimer); elapsedTimer = 0; }
     if (isFw1405()) {
-      clearAuto();
-      try { sessionStorage.removeItem('x1408s_try'); } catch (e1405) {}
-      try { sessionStorage.setItem('fb_1405_run_once', '1'); } catch (eR) {}
-      location.replace('1405/index.html#ajBrandSeen');
+      paintElapsed(formatElapsed(0));
+      elapsedTimer = setInterval(function () {
+        if (!elapsedStart || elapsedFrozen) return;
+        paintElapsed(formatElapsed(Date.now() - elapsedStart));
+      }, 1000);
       return;
     }
     if (isFw1404()) {
@@ -940,6 +941,18 @@ window.jailbreakSuccess = function () {
     setRunStep(1);
     /* Timer starts only when the real jailbreak chain begins (__fbStartElapsed). */
     detectInfo();
+    /* Firmware 14.05 has its own exploit chain. Hand off before loading the generic host
+       so the generic success callback cannot race the 14.05 GoldHEN loader. */
+    if (isFw1405()) {
+      clearAuto();
+      try { sessionStorage.removeItem('x1408s_try'); } catch (e1405) {}
+      try { sessionStorage.setItem('fb_1405_run_once', '1'); } catch (eR) {}
+      try { window.location.replace('1405/index.html#ajBrandSeen'); }
+      catch (eNav) {
+        try { window.location.href = '1405/index.html#ajBrandSeen'; } catch (eNav2) {}
+      }
+      return;
+    }
     if (isFw1404()) {
       window.selectedPayload = 'goldhen';
       window.__fbRunning1404 = true;
