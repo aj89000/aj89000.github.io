@@ -1,5 +1,5 @@
 ﻿CACHE MANIFEST
-# ps4-jb 9.00-14.05 + AJ offline gate + office return (rev 52)
+# legacy nested cache retained; active pages now share root cache (rev 53)
 
 ./
 ../artwork.jpg
@@ -23,6 +23,7 @@ src/misc.js
 src/ps4/afterglow.js
 src/ps4/impl.js
 src/ps4/payload.bin
+src/ps4/payload.bin?v=2.4b19
 src/thread.js
 src/userland.js
 src/worker.js

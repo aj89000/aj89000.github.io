@@ -26,10 +26,12 @@ host/js/stages/02_hen_def.js
 host/src/kernel.js
 host/src/lapse.js
 host/src/main.js
+host/src/main.js?v=ghb19
 host/src/misc.js
 host/src/ps4/afterglow.js
 host/src/ps4/impl.js
 host/src/ps4/payload.bin
+host/src/ps4/payload.bin?v=2.4b19
 host/src/thread.js
 host/src/userland.js
 host/src/worker.js
