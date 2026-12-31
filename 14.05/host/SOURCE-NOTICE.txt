@@ -1,0 +1,5 @@
+AJ 14.05 local GoldHEN host
+Modified on 2026-12-31 by AJ: automatic start after the five-second landing-page delay; the visible Start button is hidden.
+Upstream project: https://github.com/X-F1REBALL-X/ps4-jb
+License: GNU Affero General Public License version 3 (AGPL-3.0).
+The complete host source files used by this deployment are included in this directory. See LICENSE.

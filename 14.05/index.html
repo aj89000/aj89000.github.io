@@ -15,13 +15,15 @@ body{display:flex;align-items:center;justify-content:center}
 #art{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:fill;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
 #run{position:absolute;left:20.2%;top:65.4%;width:58.2%;height:19.2%;display:block;background:transparent;border:0;outline:0;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
 #run:focus-visible{outline:3px solid rgba(255,207,79,.95);outline-offset:-5px;border-radius:12px}
+
+#run{pointer-events:none}
 </style>
 </head>
 <body>
 <main id="screen" aria-label="AJ 14.05 — مكتب أحمد جاسم">
  <div id="canvas">
   <img id="art" src="artwork.jpg" alt="واجهة AJ المعتمدة — مكتب أحمد جاسم">
-  <a id="run" href="https://x-f1reball-x.github.io/ps4-jb/host/index.html" aria-label="فتح مضيف GoldHEN للإصدارات 9.00 إلى 14.05"></a>
+  <a id="run" href="host/index.html" aria-label="فتح مضيف GoldHEN للإصدارات 9.00 إلى 14.05"></a>
  </div>
 </main>
 <script>
@@ -53,6 +55,16 @@ body{display:flex;align-items:center;justify-content:center}
  if(window.addEventListener) window.addEventListener("resize",fitCanvas,false);
 
 })();
+
+/* AJ-AUTOSTART-5S: keep the approved artwork on screen for five seconds, then open the local auto-start host. */
+(function(){
+  var target = "host/index.html";
+  window.setTimeout(function(){
+    try { window.location.replace(target); }
+    catch(e) { window.location.href = target; }
+  }, 5000);
+})();
+
 </script>
 </body>
 </html>

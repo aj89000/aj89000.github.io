@@ -1,9 +1,38 @@
 CACHE MANIFEST
-# AJ 14.05 approved artwork 1672x941 high quality and multi-firmware launcher rev-8 2026-12-31
+# AJ 14.05 approved artwork 1672x941 + local automatic GoldHEN host rev-9 2026-12-31
 
 CACHE:
 index.html
 artwork.jpg
 
+host/index.html
+host/cache.appcache
+host/rpc_worker.js
+host/1405/cache.appcache
+host/1405/f.ttf
+host/1405/goldhen.bin
+host/1405/index.html
+host/1405/rpc_worker.js
+host/js/chain_afunix.js
+host/js/core.js
+host/js/int64.js
+host/js/jb.js
+host/js/mem.js
+host/js/ps4_offsets.js
+host/js/rpc_worker.js
+host/js/stages/01_fire_bh.js
+host/js/stages/02_hen_def.js
+host/src/kernel.js
+host/src/lapse.js
+host/src/main.js
+host/src/misc.js
+host/src/ps4/afterglow.js
+host/src/ps4/impl.js
+host/src/ps4/payload.bin
+host/src/thread.js
+host/src/userland.js
+host/src/worker.js
+host/LICENSE
+host/SOURCE-NOTICE.txt
 NETWORK:
 *
